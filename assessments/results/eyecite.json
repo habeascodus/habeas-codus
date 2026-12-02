@@ -1,0 +1,102 @@
+{
+  "slug": "eyecite",
+  "name": "Eyecite (Free Law Project Citation Parser)",
+  "repo_url": "https://github.com/freelawproject/eyecite",
+  "category": "legal-nlp-citations",
+  "probe_type": "citations",
+  "assessed_at_utc": "2026-12-02T04:59:46Z",
+  "commit_sha": "5785fca804c29f521514c658d4f7295c24fd31ba",
+  "execution_mode": "uv-ephemeral-sandbox",
+  "license": "BSD-2-Clause",
+  "cold_start_seconds": 2.75,
+  "probe_duration_seconds": 0.95,
+  "status": "PASS",
+  "scores": {
+    "reproducibility": 100.0,
+    "interface_surface": 95.0,
+    "functional_accuracy": 100.0,
+    "confidentiality_posture": 100.0,
+    "attorney_ergonomics": 90.0
+  },
+  "overall_score": 98.2,
+  "assertions": [
+    {
+      "name": "full_case_citation_recall",
+      "passed": true,
+      "detail": "Extracted 4 full case citations: ['365 U.S. 167', '436 U.S. 658', '550 U.S. 544', '556 U.S. 662']",
+      "metric_value": [
+        "365 U.S. 167",
+        "436 U.S. 658",
+        "550 U.S. 544",
+        "556 U.S. 662"
+      ]
+    },
+    {
+      "name": "statutory_and_cfr_extraction",
+      "passed": true,
+      "detail": "Extracted statutory/regulatory citations: ['42 U.S.C. \u00a7 1983', '17 C.F.R. \u00a7 240']",
+      "metric_value": [
+        "42 U.S.C. \u00a7 1983",
+        "17 C.F.R. \u00a7 240"
+      ]
+    },
+    {
+      "name": "id_and_supra_antecedent_resolution",
+      "passed": true,
+      "detail": "`Id.` resolved to ['556 U.S. 662'] and `supra` resolved to ['550 U.S. 544']",
+      "metric_value": {
+        "id_targets": [
+          "556 U.S. 662"
+        ],
+        "supra_targets": [
+          "550 U.S. 544"
+        ]
+      }
+    },
+    {
+      "name": "decoy_false_positive_rejection",
+      "passed": true,
+      "detail": "Rejected all 4 synthetic decoys (v2.4.1, 2026-10-08, $125,000.00, Section 8.2(a))",
+      "metric_value": []
+    }
+  ],
+  "discovered_surface": {
+    "citation_extraction": {
+      "total_citations": 9,
+      "matched_texts": [
+        "556 U.S. 662",
+        "550 U.S. 544",
+        "556 U.S. at 678",
+        "Id.",
+        "42 U.S.C. \u00a7 1983",
+        "365 U.S. 167",
+        "436 U.S. 658",
+        "supra,",
+        "17 C.F.R. \u00a7 240"
+      ],
+      "full_cases": [
+        "556 U.S. 662",
+        "550 U.S. 544",
+        "365 U.S. 167",
+        "436 U.S. 658"
+      ],
+      "full_laws": [
+        "42 U.S.C. \u00a7 1983",
+        "17 C.F.R. \u00a7 240"
+      ],
+      "id_count": 1,
+      "supra_count": 1,
+      "resolved_id_targets": [
+        "556 U.S. 662"
+      ],
+      "resolved_supra_targets": [
+        "550 U.S. 544"
+      ]
+    }
+  },
+  "offline_verified": true,
+  "summary_findings": [
+    "Provisioned `eyecite` offline in 2.75s at commit `5785fca804`.",
+    "Extracted 9 total citations with 100% recall on U.S. Reports, federal statutes/CFR, and antecedent resolution for `Id.` and `supra`."
+  ]
+}

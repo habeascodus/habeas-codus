@@ -1,0 +1,13 @@
+slug: claude-legal-plugin
+name: Anthropic Knowledge Work Legal Plugin
+repo_url: https://github.com/anthropics/knowledge-work-plugins
+category: agent-skills-playbooks
+probe_type: skill_pack
+runtime: markdown-plugin
+license: Apache-2.0
+offline_expected: true
+install_mode: repo_only
+subdir: legal
+summary: >
+  Open-source legal team plugin providing /review-contract and /triage-nda
+  playbook workflows with Green/Yellow/Red escalation rubrics and MCP connector hooks.

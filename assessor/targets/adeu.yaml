@@ -1,0 +1,13 @@
+slug: adeu
+name: Adeu (DOCX Virtual DOM & Redlining MCP)
+repo_url: https://github.com/dealfluence/adeu
+category: docx-redlining
+probe_type: docx_redline
+runtime: python>=3.12
+license: MIT
+offline_expected: true
+install_mode: uv
+python_package: "./python[mcp]"
+summary: >
+  DOCX-to-Markdown Virtual DOM and MCP server compiling LLM edits back into
+  native Microsoft Word Track Changes (w:ins / w:del) and margin comments.

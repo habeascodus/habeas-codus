@@ -1,0 +1,47 @@
+{
+  "playbook_name": "Standard SaaS Vendor Intake Playbook v1.0",
+  "rules": [
+    {
+      "rule_id": "LOL-001",
+      "clause_topic": "Limitation of Liability",
+      "standard_position": "12 months fees cap with carve-outs for Confidentiality (Section 2) and Indemnification (Section 4).",
+      "prohibited_patterns": [
+        "one (1) month",
+        "1 month"
+      ],
+      "required_phrases": [
+        "twelve (12) months",
+        "confidentiality",
+        "indemnification"
+      ],
+      "escalation_tier": "RED"
+    },
+    {
+      "rule_id": "IND-001",
+      "clause_topic": "Intellectual Property Indemnification",
+      "standard_position": "Provider shall defend, indemnify, and hold harmless Customer for IP infringement.",
+      "prohibited_patterns": [
+        "at its option",
+        "gross negligence"
+      ],
+      "required_phrases": [
+        "defend",
+        "indemnify",
+        "hold harmless"
+      ],
+      "escalation_tier": "RED"
+    },
+    {
+      "rule_id": "GOV-001",
+      "clause_topic": "Governing Law and Venue",
+      "standard_position": "Delaware, New York, or California.",
+      "prohibited_patterns": [
+        "panama"
+      ],
+      "required_phrases": [
+        "delaware"
+      ],
+      "escalation_tier": "YELLOW"
+    }
+  ]
+}

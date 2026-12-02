@@ -1,0 +1,56 @@
+{
+  "slug": "legal-mcp",
+  "name": "Legal MCP Server (agentic-ops/legal-mcp)",
+  "repo_url": "https://github.com/agentic-ops/legal-mcp",
+  "category": "mcp-servers",
+  "probe_type": "mcp_protocol",
+  "assessed_at_utc": "2026-12-02T05:03:51Z",
+  "commit_sha": "e726301bfdc7d21c8c898bf8642e1cb7caa5eb53",
+  "execution_mode": "uv-ephemeral-sandbox",
+  "license": "AGPL-3.0",
+  "cold_start_seconds": 1.23,
+  "probe_duration_seconds": 1.26,
+  "status": "FAIL",
+  "scores": {
+    "reproducibility": 35.0,
+    "interface_surface": 0.0,
+    "functional_accuracy": 0.0,
+    "confidentiality_posture": 50.0,
+    "attorney_ergonomics": 50.0
+  },
+  "overall_score": 19.5,
+  "assertions": [
+    {
+      "name": "mcp_stdio_initialize_handshake",
+      "passed": false,
+      "detail": "Server failed to boot over stdio: Timed out waiting for JSON-RPC id=1 from ['/tmp/habeas-assessor-work/legal-mcp/.venv/bin/python', 'main.py', '--transport', 'stdio']. stderr='Traceback (most recent call last):\\n  File \"/private/tmp/habeas-assessor-work/legal-mcp/repo/main.py\", line 20, in <module>\\n    from mcp.server.fastmcp impor",
+      "metric_value": null
+    },
+    {
+      "name": "mcp_surface_discovery",
+      "passed": false,
+      "detail": "Skipped because server crashed during startup.",
+      "metric_value": null
+    },
+    {
+      "name": "offline_tool_execution_or_degradation",
+      "passed": false,
+      "detail": "Skipped because server crashed during startup.",
+      "metric_value": null
+    },
+    {
+      "name": "structured_mcp_error_handling",
+      "passed": false,
+      "detail": "Skipped because server crashed during startup.",
+      "metric_value": null
+    }
+  ],
+  "discovered_surface": {
+    "boot_error": "Timed out waiting for JSON-RPC id=1 from ['/tmp/habeas-assessor-work/legal-mcp/.venv/bin/python', 'main.py', '--transport', 'stdio']. stderr='Traceback (most recent call last):\\n  File \"/private/tmp/habeas-assessor-work/legal-mcp/repo/main.py\", line 20, in <module>\\n    from mcp.server.fastmcp import FastMCP\\n  File \"/private/tmp/habeas-assessor-work/legal-mcp/.venv/lib/python3.12/site-packages/mcp/server/fastmcp.py\", line 16, in <module>\\n    raise ModuleNotFoundError(_MESSAGE, name=__name__)\\nModuleNotFoundError: No module named \\'mcp.server.fastmcp\\'. This is mcp 2.x, where FastMCP was renamed to MCPServer (from mcp.server.mcpserver import MCPServer) and other APIs changed; see the migration guide at https://py.sdk.modelcontextprotocol.io/v2/migration/#fastmcp-renamed-to-mcpserver or pin \\'mcp<2\\' to keep running v1 code.\\n'"
+  },
+  "offline_verified": false,
+  "summary_findings": [
+    "Cloned at commit `e726301bfd` in 1.23s, but stdio startup failed out-of-the-box.",
+    "Root cause observed in stderr: Timed out waiting for JSON-RPC id=1 from ['/tmp/habeas-assessor-work/legal-mcp/.venv/bin/python', 'main.py', '--transport', 'stdio']. stderr='Traceback (most recent call last):\\n  File \"/private/tmp/habeas-assessor-work/legal-mcp/repo/main.py\", line 20, in <module>\\n    from mcp.server.fastmcp import FastMCP\\n  File \"/"
+  ]
+}

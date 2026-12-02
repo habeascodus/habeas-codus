@@ -1,0 +1,12 @@
+slug: legal-mcp
+name: Legal MCP Server (agentic-ops/legal-mcp)
+repo_url: https://github.com/agentic-ops/legal-mcp
+category: mcp-servers
+probe_type: mcp_protocol
+runtime: python>=3.10
+license: AGPL-3.0
+offline_expected: true
+install_mode: uv_requirements
+summary: >
+  FastMCP server exposing legal research, citation analysis, contract clause
+  comparison, and brief scaffolding tools over stdio, SSE, and streamable HTTP.

@@ -1,0 +1,13 @@
+slug: redlines
+name: Redlines (Legal Inline Diff Library)
+repo_url: https://github.com/houfu/redlines
+category: docx-redlining
+probe_type: text_redline
+runtime: python>=3.10
+license: MIT
+offline_expected: true
+install_mode: uv
+python_package: "."
+summary: >
+  Lightweight text comparison library generating Microsoft Word-style inline
+  redline markups in Markdown, HTML, terminal, and structured diff objects.

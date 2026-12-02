@@ -1,0 +1,14 @@
+[project]
+name = "habeas-codus"
+version = "0.1.0"
+description = "Curated legal AI engineering blueprints, open-source tools, MCP servers, and an Artex-inspired capability assessment framework for builder-attorneys."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "python-docx>=1.1.0",
+    "pyyaml>=6.0.1",
+]
+
+[project.scripts]
+habeas-assess = "assessor.__main__:main"

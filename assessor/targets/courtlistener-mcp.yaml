@@ -1,0 +1,19 @@
+slug: courtlistener-mcp
+name: CourtListener + eCFR MCP Server (Vaquill-AI)
+repo_url: https://github.com/Vaquill-AI/courtlistener-mcp
+category: mcp-servers
+probe_type: mcp_protocol
+runtime: python>=3.12
+license: MIT
+offline_expected: false
+install_mode: uv
+python_package: "."
+mcp_command:
+  - "{python}"
+  - "-m"
+  - "app"
+  - "--transport"
+  - "stdio"
+summary: >
+  Python FastMCP server providing 34 read-only legal research tools across
+  CourtListener API v4 (opinions, dockets, RECAP, citations) and eCFR federal regulations.

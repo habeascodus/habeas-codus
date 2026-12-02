@@ -1,0 +1,13 @@
+slug: eyecite
+name: Eyecite (Free Law Project Citation Parser)
+repo_url: https://github.com/freelawproject/eyecite
+category: legal-nlp-citations
+probe_type: citations
+runtime: python>=3.10
+license: BSD-2-Clause
+offline_expected: true
+install_mode: uv
+python_package: "."
+summary: >
+  Production legal citation extraction and antecedent resolution library used
+  across CourtListener's corpus of millions of U.S. court opinions.

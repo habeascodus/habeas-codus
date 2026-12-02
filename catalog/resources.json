@@ -1,0 +1,475 @@
+{
+  "schema_version": "1.0.0",
+  "verified_at": "2026-12-01",
+  "blueprints_and_case_studies": [
+    {
+      "id": "uber-redlining-agent",
+      "title": "Scaling AI in Legal: Building Uber's Redlining Agent",
+      "organization": "Uber Engineering",
+      "url": "https://www.uber.com/us/en/blog/building-ubers-redlining-agent/",
+      "patterns": ["word-addin", "langgraph", "historical-decision-memory", "time-decay", "deterministic-rules-override", "human-in-the-loop"],
+      "summary": "Production Word add-in powered by Python + LangGraph + OpenSearch + Redis that compares counterparty markups against playbooks and past lawyer edits with time decay and deterministic guardrails."
+    },
+    {
+      "id": "harvey-multi-agent-playbook",
+      "title": "Multi-Agent Architecture for Contract Playbook Review",
+      "organization": "Harvey (ZenML LLMOps Case Study)",
+      "url": "https://www.zenml.io/llmops-database/multi-agent-contract-playbook-review",
+      "companion_url": "https://www.harvey.ai/blog",
+      "patterns": ["orchestrator-worker", "parallel-rule-agents", "conflict-reconciliation", "minimal-effective-edit"],
+      "summary": "Orchestrator-worker architecture delegating individual playbook rules to parallel sub-agents over versioned document branches, raising redline quality from 53% to 87%."
+    },
+    {
+      "id": "ironclad-retrieve-then-verify",
+      "title": "Retrieve-Then-Verify: How Ironclad's AI Matches Playbook Rules to Long Contracts",
+      "organization": "Ironclad",
+      "url": "https://ironcladapp.com/resources/articles/retrieve-then-verify-how-ironclads-ai-matches-playbook-rules-to-long-contracts",
+      "patterns": ["two-stage-rag", "bi-encoder-retrieval", "llm-verifier", "long-contract-matching"],
+      "summary": "Two-stage Retrieve-then-Verify architecture pairing fast semantic clause retrieval with an LLM verification pass to minimize false positives on 100-page agreements."
+    },
+    {
+      "id": "openai-docugpt",
+      "title": "Turning Contracts into Searchable Data at OpenAI (DocuGPT)",
+      "organization": "OpenAI",
+      "url": "https://www.youtube.com/watch?v=F3zWv9wG5-o",
+      "patterns": ["ocr-ingestion", "retrieval-augmented-prompting", "structured-extraction", "asc-606-triage"],
+      "summary": "Internal contract data agent ingesting PDFs, scans, and handwritten markups into structured warehouse tables while flagging non-standard terms for human sign-off."
+    },
+    {
+      "id": "aws-bedrock-ediscovery",
+      "title": "Build an Intelligent eDiscovery Solution Using Amazon Bedrock Agents",
+      "organization": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/build-an-intelligent-ediscovery-solution-using-amazon-bedrock-agents/",
+      "patterns": ["multi-agent-collaboration", "privilege-screening", "parallel-esi-review"],
+      "summary": "Reference blueprint using specialized Bedrock agents in parallel for ESI triage, privilege detection, and contractual obligation extraction."
+    },
+    {
+      "id": "aws-lexbe-bedrock",
+      "title": "Unlocking Enhanced Legal Document Review with Lexbe and Amazon Bedrock",
+      "organization": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/unlocking-enhanced-legal-document-review-with-lexbe-and-amazon-bedrock/",
+      "patterns": ["ediscovery-rag", "bedrock-knowledge-bases", "document-qa"],
+      "summary": "Architecture case study for Lexbe Pilot integrating Knowledge Bases for high-volume litigation document Q&A and issue tagging."
+    },
+    {
+      "id": "anthropic-context-engineering",
+      "title": "Effective Context Engineering for AI Agents",
+      "organization": "Anthropic",
+      "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "patterns": ["context-engineering", "tool-contracts", "compaction"],
+      "summary": "Foundational guidance on curating minimal high-signal context, designing deterministic tool contracts, and preventing context rot in long-horizon document agents."
+    },
+    {
+      "id": "anthropic-effective-agents",
+      "title": "Building Effective Agents",
+      "organization": "Anthropic",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "patterns": ["workflows-vs-agents", "evaluator-optimizer", "parallelization"],
+      "summary": "Canonical taxonomy of composable agentic patterns (routing, orchestrator-workers, evaluator-optimizer) directly applicable to contract review pipelines."
+    },
+    {
+      "id": "anthropic-citations-api",
+      "title": "Claude Citations API Documentation",
+      "organization": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "patterns": ["verifiable-grounding", "character-span-citations"],
+      "summary": "Native API mechanism binding model claims to exact source document passages—essential for fiduciary-grade legal analysis."
+    }
+  ],
+  "open_source_projects": [
+    {
+      "slug": "dealfluence/adeu",
+      "url": "https://github.com/dealfluence/adeu",
+      "category": "docx-redlining",
+      "language": "Python",
+      "license": "MIT",
+      "stars": 175,
+      "offline_capable": true,
+      "assessed": true
+    },
+    {
+      "slug": "JSv4/Docxodus",
+      "url": "https://github.com/JSv4/Docxodus",
+      "category": "docx-redlining",
+      "language": "C#",
+      "license": "MIT",
+      "stars": 123,
+      "offline_capable": true,
+      "assessed": false
+    },
+    {
+      "slug": "houfu/redlines",
+      "url": "https://github.com/houfu/redlines",
+      "category": "docx-redlining",
+      "language": "Python",
+      "license": "MIT",
+      "stars": 162,
+      "offline_capable": true,
+      "assessed": true
+    },
+    {
+      "slug": "evolsb/legal-redline-tools",
+      "url": "https://github.com/evolsb/legal-redline-tools",
+      "category": "docx-redlining",
+      "language": "Python",
+      "license": "MIT",
+      "stars": 65,
+      "offline_capable": true,
+      "assessed": false
+    },
+    {
+      "slug": "Open-Source-Legal/OpenContracts",
+      "url": "https://github.com/Open-Source-Legal/OpenContracts",
+      "category": "clm-dms-platforms",
+      "language": "Python",
+      "license": "MIT",
+      "stars": 1566,
+      "offline_capable": true,
+      "assessed": false
+    },
+    {
+      "slug": "LegalQuants/lq-ai",
+      "url": "https://github.com/LegalQuants/lq-ai",
+      "category": "clm-dms-platforms",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "stars": 164,
+      "offline_capable": true,
+      "assessed": false
+    },
+    {
+      "slug": "itzneel05/redline",
+      "url": "https://github.com/itzneel05/redline",
+      "category": "contract-review",
+      "language": "Python",
+      "license": "MIT",
+      "stars": 0,
+      "offline_capable": true,
+      "assessed": false
+    },
+    {
+      "slug": "docling-project/docling",
+      "url": "https://github.com/docling-project/docling",
+      "category": "document-ingestion",
+      "language": "Python",
+      "license": "MIT",
+      "stars": 71299,
+      "offline_capable": true,
+      "assessed": false
+    },
+    {
+      "slug": "freelawproject/eyecite",
+      "url": "https://github.com/freelawproject/eyecite",
+      "category": "legal-nlp-citations",
+      "language": "Python",
+      "license": "BSD-2-Clause",
+      "stars": 307,
+      "offline_capable": true,
+      "assessed": true
+    },
+    {
+      "slug": "freelawproject/juriscraper",
+      "url": "https://github.com/freelawproject/juriscraper",
+      "category": "legal-data-pipelines",
+      "language": "Python",
+      "license": "BSD-2-Clause",
+      "stars": 669,
+      "offline_capable": false,
+      "assessed": false
+    },
+    {
+      "slug": "freelawproject/courtlistener",
+      "url": "https://github.com/freelawproject/courtlistener",
+      "category": "legal-data-platforms",
+      "language": "Python",
+      "license": "BSD-2-Clause",
+      "stars": 1081,
+      "offline_capable": true,
+      "assessed": false
+    },
+    {
+      "slug": "jhpyle/docassemble",
+      "url": "https://github.com/jhpyle/docassemble",
+      "category": "document-assembly",
+      "language": "Python",
+      "license": "MIT",
+      "stars": 1020,
+      "offline_capable": true,
+      "assessed": false
+    },
+    {
+      "slug": "CatalaLang/catala",
+      "url": "https://github.com/CatalaLang/catala",
+      "category": "rules-as-code",
+      "language": "OCaml",
+      "license": "Apache-2.0",
+      "stars": 2463,
+      "offline_capable": true,
+      "assessed": false
+    },
+    {
+      "slug": "LexPredict/lexpredict-lexnlp",
+      "url": "https://github.com/LexPredict/lexpredict-lexnlp",
+      "category": "legal-nlp-citations",
+      "language": "Python",
+      "license": "AGPL-3.0",
+      "stars": 802,
+      "offline_capable": true,
+      "assessed": false
+    },
+    {
+      "slug": "anthropics/knowledge-work-plugins",
+      "url": "https://github.com/anthropics/knowledge-work-plugins",
+      "category": "agent-skills-playbooks",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "stars": 37499,
+      "offline_capable": true,
+      "assessed": true
+    },
+    {
+      "slug": "ThomasMoreAI/legal-skills-open",
+      "url": "https://github.com/ThomasMoreAI/legal-skills-open",
+      "category": "agent-skills-playbooks",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "stars": 149,
+      "offline_capable": true,
+      "assessed": false
+    },
+    {
+      "slug": "rohasnagpal/legal-ai-skills",
+      "url": "https://github.com/rohasnagpal/legal-ai-skills",
+      "category": "agent-skills-playbooks",
+      "language": "JavaScript",
+      "license": "MIT",
+      "stars": 222,
+      "offline_capable": true,
+      "assessed": false
+    },
+    {
+      "slug": "judicialmind/legal-agents",
+      "url": "https://github.com/judicialmind/legal-agents",
+      "category": "agent-skills-playbooks",
+      "language": "JavaScript",
+      "license": "MIT",
+      "stars": 10,
+      "offline_capable": true,
+      "assessed": false
+    },
+    {
+      "slug": "MarcusElwin/ai-eng-sto-learnings-legal-agents",
+      "url": "https://github.com/MarcusElwin/ai-eng-sto-learnings-legal-agents",
+      "category": "reference-recipes",
+      "language": "Python",
+      "license": "MIT",
+      "stars": 10,
+      "offline_capable": false,
+      "assessed": false
+    },
+    {
+      "slug": "run-llama/legal-kb",
+      "url": "https://github.com/run-llama/legal-kb",
+      "category": "reference-recipes",
+      "language": "TypeScript",
+      "license": "Unspecified",
+      "stars": 97,
+      "offline_capable": false,
+      "assessed": false
+    },
+    {
+      "slug": "anthropics/claude-cookbooks",
+      "url": "https://github.com/anthropics/claude-cookbooks",
+      "category": "reference-recipes",
+      "language": "Python",
+      "license": "MIT",
+      "stars": 55535,
+      "offline_capable": false,
+      "assessed": false
+    },
+    {
+      "slug": "openai/openai-cookbook",
+      "url": "https://github.com/openai/openai-cookbook",
+      "category": "reference-recipes",
+      "language": "Python",
+      "license": "MIT",
+      "stars": 77600,
+      "offline_capable": false,
+      "assessed": false
+    },
+    {
+      "slug": "eyaya/High-Precision-Contract-Advisor-RAG",
+      "url": "https://github.com/eyaya/High-Precision-Contract-Advisor-RAG",
+      "category": "rag-prototypes",
+      "language": "JavaScript",
+      "license": "Unspecified",
+      "stars": 15,
+      "offline_capable": false,
+      "assessed": false
+    },
+    {
+      "slug": "lixx21/legal-document-assistant",
+      "url": "https://github.com/lixx21/legal-document-assistant",
+      "category": "rag-prototypes",
+      "language": "Python",
+      "license": "Unspecified",
+      "stars": 109,
+      "offline_capable": false,
+      "assessed": false
+    }
+  ],
+  "mcp_servers": [
+    {
+      "slug": "freelawproject/courtlistener-mcp",
+      "url": "https://github.com/freelawproject/courtlistener-mcp",
+      "language": "Python",
+      "license": "BSD-2-Clause",
+      "stars": 1,
+      "domain": "US Case Law, PACER/RECAP, Judges",
+      "assessed": false
+    },
+    {
+      "slug": "cyanheads/courtlistener-mcp-server",
+      "url": "https://github.com/cyanheads/courtlistener-mcp-server",
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "stars": 4,
+      "domain": "US Case Law & Citation Networks",
+      "assessed": false
+    },
+    {
+      "slug": "Vaquill-AI/courtlistener-mcp",
+      "url": "https://github.com/Vaquill-AI/courtlistener-mcp",
+      "language": "Python",
+      "license": "MIT",
+      "stars": 5,
+      "domain": "CourtListener + eCFR",
+      "assessed": true
+    },
+    {
+      "slug": "Travis-Prall/court-listener-mcp",
+      "url": "https://github.com/Travis-Prall/court-listener-mcp",
+      "language": "Python",
+      "license": "Unspecified",
+      "stars": 15,
+      "domain": "CourtListener + eCFR + GovInfo",
+      "assessed": false
+    },
+    {
+      "slug": "khizar-anjum/courtlistener-mcp",
+      "url": "https://github.com/khizar-anjum/courtlistener-mcp",
+      "language": "TypeScript",
+      "license": "MIT",
+      "stars": 3,
+      "domain": "Precedent & Case Outcome Search",
+      "assessed": false
+    },
+    {
+      "slug": "beshkenadze/us-legal-tools",
+      "url": "https://github.com/beshkenadze/us-legal-tools",
+      "language": "TypeScript",
+      "license": "MIT",
+      "stars": 16,
+      "domain": "eCFR, GovInfo, Federal Register, CourtListener, DOL",
+      "assessed": false
+    },
+    {
+      "slug": "leopoldodonnell/edgar-mcp",
+      "url": "https://github.com/leopoldodonnell/edgar-mcp",
+      "language": "C#",
+      "license": "MIT",
+      "stars": 1,
+      "domain": "SEC EDGAR Filings & XBRL",
+      "assessed": false
+    },
+    {
+      "slug": "agentic-ops/legal-mcp",
+      "url": "https://github.com/agentic-ops/legal-mcp",
+      "language": "Python",
+      "license": "AGPL-3.0",
+      "stars": 42,
+      "domain": "Precedent Retrieval, Citation Check, Clause Comparison",
+      "assessed": true
+    }
+  ],
+  "curated_lists": [
+    {
+      "slug": "Vaquill-AI/awesome-legaltech",
+      "url": "https://github.com/Vaquill-AI/awesome-legaltech",
+      "stars": 278
+    },
+    {
+      "slug": "chen-friedman/awesome-legaltech",
+      "url": "https://github.com/chen-friedman/awesome-legaltech",
+      "stars": 35
+    },
+    {
+      "slug": "tanko-r/awesome-legal-tech",
+      "url": "https://github.com/tanko-r/awesome-legal-tech",
+      "stars": 35
+    },
+    {
+      "slug": "ishandutta2007/Awesome-Legal",
+      "url": "https://github.com/ishandutta2007/Awesome-Legal",
+      "stars": 20
+    }
+  ],
+  "public_apis_and_benchmarks": [
+    {
+      "name": "CourtListener REST API v4",
+      "url": "https://wiki.free.law/c/courtlistener/help/api",
+      "homepage": "https://free.law/",
+      "kind": "api"
+    },
+    {
+      "name": "eCFR Versioner API",
+      "url": "https://www.ecfr.gov/api/versioner/v1/titles.json",
+      "kind": "api"
+    },
+    {
+      "name": "GovInfo API",
+      "url": "https://api.govinfo.gov/docs/",
+      "kind": "api"
+    },
+    {
+      "name": "SEC EDGAR Developer APIs",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "kind": "api"
+    },
+    {
+      "name": "LegalBench",
+      "url": "https://github.com/HazyResearch/legalbench",
+      "kind": "benchmark",
+      "stars": 662
+    },
+    {
+      "name": "CUAD (Contract Understanding Atticus Dataset)",
+      "url": "https://github.com/The-Atticus-Project/cuad",
+      "kind": "benchmark",
+      "stars": 579
+    },
+    {
+      "name": "ContractNLI",
+      "url": "https://stanfordnlp.github.io/contract-nli/",
+      "repo_url": "https://github.com/stanfordnlp/contract-nli",
+      "kind": "benchmark",
+      "stars": 15
+    },
+    {
+      "name": "Pile of Law",
+      "url": "https://github.com/Breakend/PileOfLaw",
+      "kind": "dataset",
+      "stars": 151
+    },
+    {
+      "name": "Vals Legal AI Report (VLAIR)",
+      "url": "https://www.vals.ai/industry-reports/vlair-2-27-25",
+      "kind": "benchmark-report"
+    },
+    {
+      "name": "Vals AI LegalBench Leaderboard",
+      "url": "https://www.vals.ai/benchmarks/legal_bench",
+      "kind": "benchmark-leaderboard"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "slug": "adeu",
+  "name": "Adeu (DOCX Virtual DOM & Redlining MCP)",
+  "repo_url": "https://github.com/dealfluence/adeu",
+  "category": "docx-redlining",
+  "probe_type": "docx_redline",
+  "assessed_at_utc": "2026-12-02T05:03:33Z",
+  "commit_sha": "7446d28ab28d4b6ae3ebdfbd264625d8e779305f",
+  "execution_mode": "uv-ephemeral-sandbox",
+  "license": "MIT",
+  "cold_start_seconds": 2.37,
+  "probe_duration_seconds": 4.75,
+  "status": "PASS",
+  "scores": {
+    "reproducibility": 100.0,
+    "interface_surface": 100.0,
+    "functional_accuracy": 100.0,
+    "confidentiality_posture": 100.0,
+    "attorney_ergonomics": 85.0
+  },
+  "overall_score": 98.5,
+  "assertions": [
+    {
+      "name": "cli_extract_counterparty_docx",
+      "passed": true,
+      "detail": "Extracted counterparty MSA text offline via `adeu extract`",
+      "metric_value": 1305
+    },
+    {
+      "name": "cli_diff_detects_contract_deltas",
+      "passed": true,
+      "detail": "Detected planted counterparty deltas between v1 and v2 MSAs",
+      "metric_value": 821
+    },
+    {
+      "name": "mcp_stdio_handshake_and_tools_list",
+      "passed": true,
+      "detail": "Discovered 7 MCP tools: accept_all_changes, apply_text_revision, diff_docx_files, open_local_file, process_document_batch, read_docx, sanitize_docx",
+      "metric_value": 7
+    },
+    {
+      "name": "mcp_read_docx_offline",
+      "passed": true,
+      "detail": "Live MCP `read_docx` tool read counterparty .docx with network blocked",
+      "metric_value": null
+    },
+    {
+      "name": "native_ooxml_track_changes_roundtrip",
+      "passed": true,
+      "detail": "Verified valid OOXML with w:ins=2, w:del=2, comments=0",
+      "metric_value": {
+        "valid_zip": true,
+        "valid_xml": true,
+        "w_ins_count": 2,
+        "w_del_count": 2,
+        "has_comments_xml": false,
+        "comment_count": 0
+      }
+    }
+  ],
+  "discovered_surface": {
+    "mcp_tools": [
+      "accept_all_changes",
+      "apply_text_revision",
+      "diff_docx_files",
+      "open_local_file",
+      "process_document_batch",
+      "read_docx",
+      "sanitize_docx"
+    ],
+    "server_info": {
+      "name": "Adeu Redlining Service",
+      "version": "4.2.1"
+    },
+    "ooxml_validation": {
+      "valid_zip": true,
+      "valid_xml": true,
+      "w_ins_count": 2,
+      "w_del_count": 2,
+      "has_comments_xml": false,
+      "comment_count": 0
+    }
+  },
+  "offline_verified": true,
+  "summary_findings": [
+    "Provisioned `adeu[mcp]` in 2.37s at commit `7446d28ab2`.",
+    "Live MCP stdio handshake exposed 7 tools and read synthetic `.docx` offline.",
+    "Native Word Track Changes verified in OOXML (`w:ins`=2, `w:del`=2, margin comments=0)."
+  ]
+}
