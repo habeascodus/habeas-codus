@@ -2,6 +2,8 @@
 
 **Legal AI Engineering Blueprints, Open-Source Building Blocks, Legal MCP Servers, and an Artex-Inspired Capability Assessment Harness for Builder-Attorneys.**
 
+Building legal AI means finding tools you can trust, and most lists don't check whether a project still works or is still maintained. This repo is a curated catalog of open-source legal agent skills, MCP servers, case-law data, open casebooks and benchmarks. Entries were checked against the GitHub API for license, activity and archived status, and a sandboxed assessor can test some of them for you.
+
 Inspired by engineering case studies like [*Scaling AI in Legal: Building Uber's Redlining Agent*](https://www.uber.com/us/en/blog/building-ubers-redlining-agent/), `habeas-codus` aggregates publicly available **production architectures, open-source repositories, Model Context Protocol (MCP) servers, public legal data APIs, and legal benchmarks** for attorneys and legal engineers building real AI tools—and pairs them with an empirical **Capability Assessor (`assessor/`)** that runs open-source legal software in clean sandboxes to measure how well it actually works.
 
 > [!NOTE]
