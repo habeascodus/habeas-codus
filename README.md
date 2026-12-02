@@ -17,6 +17,9 @@ Inspired by engineering case studies like [*Scaling AI in Legal: Building Uber's
 | [`catalog/open-source-projects.md`](catalog/open-source-projects.md) | Verified open-source repos across DOCX redlining, layout OCR, self-hosted CLM/DMS, citation parsing, rules-as-code, and skill packs |
 | [`catalog/mcp-servers.md`](catalog/mcp-servers.md) | Legal & regulatory MCP servers (CourtListener, eCFR, GovInfo, SEC EDGAR, Adeu DOCX) with copy-pasteable client configs |
 | [`catalog/legal-data-and-benchmarks.md`](catalog/legal-data-and-benchmarks.md) | Free primary-law APIs (CourtListener/RECAP, eCFR, GovInfo, SEC EDGAR) and open benchmarks (LegalBench, CUAD, ContractNLI, Pile of Law, VLAIR) |
+| [`catalog/agent-skills.md`](catalog/agent-skills.md) | Legal agent skills and plugin packs (patent, trademark, contracts, privacy, immigration, tax, litigation, legal ops) |
+| [`catalog/open-casebooks-and-case-law.md`](catalog/open-casebooks-and-case-law.md) | Maintained open casebook and case-law resources (H2O, Free Law Project, Find Case Law), plus what became of `google/opencasebook` |
+| [`catalog/additional-tools.md`](catalog/additional-tools.md) | Extra legal MCP servers, AI apps, rules-as-code engines, datasets, and legal data standards |
 | [`catalog/resources.json`](catalog/resources.json) | Machine-readable registry of every verified repository, URL, license, and star count |
 | [`blueprints/`](blueprints/) | Implementation recipes: [`01-redlining-agent-recipe.md`](blueprints/01-redlining-agent-recipe.md) and [`02-grounded-legal-research-mcp.md`](blueprints/02-grounded-legal-research-mcp.md) |
 | [`assessor/`](assessor/) | Artex-inspired 4-stage Legal AI Capability Assessment runner + deterministic synthetic legal fixtures |
