@@ -172,6 +172,18 @@ No. [`google/opencasebook`](https://github.com/google/opencasebook) is archived;
 | :--- | :--- | :---: | :---: | :--- |
 | [`Scoop (Harvard LIL)`](https://github.com/harvard-lil/scoop) | `MIT` | 218 | 2026-09-25 | High-fidelity web capture library producing WARC/WACZ archives, built for Perma.cc and evidence preservation. |
 
+### education
+
+| Resource | License | Stars | Last Activity | What It Does |
+| :--- | :--- | :---: | :---: | :--- |
+| [`SuffolkLITLab/legal-tech-class`](https://github.com/SuffolkLITLab/legal-tech-class) | `Non-standard / unverified` | 34 | 2026-11-04 | Course materials for a law school class built around the docassemble platform. |
+
+### open-casebook
+
+| Resource | License | Stars | Last Activity | What It Does |
+| :--- | :--- | :---: | :---: | :--- |
+| [`CALI list of free/open casebooks`](https://www.cali.org/content/list-freeopen-casebooks) | `Varies per casebook (page (c) CALI)` | — | 2026-01-21 | Curated list of non-CALI free or open US casebooks by subject; page last updated 2026-01-21, newest entry Religion in the Law 2nd ed. (Jan 2026). |
+
 ## Unmaintained or Frozen (for reference)
 
 | Resource | License | Stars | Last Activity | What It Does |

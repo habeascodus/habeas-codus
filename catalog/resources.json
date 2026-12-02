@@ -855,6 +855,303 @@
       "stars": 4,
       "last_activity": "2026-11-29",
       "summary": "Claude Code plugin for legal and investigative workflow (log evidence, analyze documents, redact content). No license."
+    },
+    {
+      "name": "cre-agent-skills",
+      "url": "https://github.com/ahacker-1/cre-agent-skills",
+      "category": "Real estate",
+      "license": "Apache-2.0",
+      "stars": 148,
+      "last_activity": "2026-09-02",
+      "summary": "Standalone skill files for commercial real estate work (underwriting, due diligence, financing, brokerage, reporting), with an added industrial pack; usable in Claude Code or other LLM tools."
+    },
+    {
+      "name": "us-federal-tax-assistant-skill",
+      "url": "https://github.com/calef/us-federal-tax-assistant-skill",
+      "category": "Tax",
+      "license": "NOASSERTION",
+      "stars": 42,
+      "last_activity": "2026-02-28",
+      "summary": "Claude Code skill that builds a document checklist from a prior-year return, identifies needed IRS forms, fills form PDFs from source documents with validation, and audits the finished return."
+    },
+    {
+      "name": "claude-cpa",
+      "url": "https://github.com/charlootz/claude-cpa",
+      "category": "Tax",
+      "license": "none",
+      "stars": 6,
+      "last_activity": "2026-04-05",
+      "summary": "Toolkit with three Claude Code skills, form instruction references (Schedules C, D, SE, 8949, 8995, NY/NYC) and nine IRS publications, plus an intake checklist."
+    },
+    {
+      "name": "tx-property-tax-protest",
+      "url": "https://github.com/ChallengerA91/tx-property-tax-protest",
+      "category": "Tax / Real estate",
+      "license": "MIT",
+      "stars": 23,
+      "last_activity": "2026-11-01",
+      "summary": "Claude Code skill that checks a Texas county appraisal record, finds comparable properties, assembles an evidence package, computes deadlines and rehearses the hearing; says it was verified against official sources in Oct 2026."
+    },
+    {
+      "name": "au-tax-return",
+      "url": "https://github.com/kiwizznz/au-tax-return",
+      "category": "Tax",
+      "license": "MIT",
+      "stars": 10,
+      "last_activity": "2026-05-30",
+      "summary": "Claude Code plugin that scans Gmail for receipts, categorises them by ATO deduction category (incl. rental property items) and saves a summary and CSV for a tax agent to review."
+    },
+    {
+      "name": "itr-wala",
+      "url": "https://github.com/karanb192/itr-wala",
+      "category": "Tax",
+      "license": "MIT",
+      "stars": 893,
+      "last_activity": "2026-12-01",
+      "summary": "Terminal tool with a deterministic tax engine for preparing Indian income tax returns (ITR) under both regimes."
+    },
+    {
+      "name": "TMrex",
+      "url": "https://github.com/jordanteague/TMrex",
+      "category": "IP / Trademark",
+      "license": "MIT",
+      "stars": 14,
+      "last_activity": "2026-10-21",
+      "summary": "Claude skill for screening-level US trademark clearance: searches a local SQLite copy of the USPTO register, the web for common-law use and domains, then writes a report; states it is not legal advice."
+    },
+    {
+      "name": "KR_PATENT_SKILL",
+      "url": "https://github.com/lsj4232/KR_PATENT_SKILL",
+      "category": "IP / Patent",
+      "license": "MIT",
+      "stars": 70,
+      "last_activity": "2026-11-20",
+      "summary": "24 Agent Skills plus document and drawing tools for Korean patent practice: invention intake, claims and specification drafting, consistency review, DOCX output (README in Korean)."
+    },
+    {
+      "name": "Claude-Skill-for-Patent-Landscape-Analysis",
+      "url": "https://github.com/LeonardHope/Claude-Skill-for-Patent-Landscape-Analysis",
+      "category": "IP / Patent",
+      "license": "MIT",
+      "stars": 12,
+      "last_activity": "2026-05-08",
+      "summary": "Claude Code skill that pulls patent data from Google Patents BigQuery and produces a self-contained interactive HTML landscape report."
+    },
+    {
+      "name": "markapatent-skill",
+      "url": "https://github.com/saidsurucu/markapatent-skill",
+      "category": "IP / Trademark",
+      "license": "MIT",
+      "stars": 19,
+      "last_activity": "2026-06-30",
+      "summary": "Claude-in-Chrome skill that searches TURKPATENT trademarks, patents and designs through the user's own browser session; no server or API key."
+    },
+    {
+      "name": "claude-skills-soc2-policies",
+      "url": "https://github.com/kurianoff/claude-skills-soc2-policies",
+      "category": "Compliance (SOC 2)",
+      "license": "MIT",
+      "stars": 21,
+      "last_activity": "2026-03-25",
+      "summary": "Three Claude skills for managing SOC 2 Type II policy documents, from interactive review to Word export; requires claude.ai Projects, not Claude Code CLI."
+    },
+    {
+      "name": "aml-ctf-compliance-skill",
+      "url": "https://github.com/Alphablue96/aml-ctf-compliance-skill",
+      "category": "Compliance (AML)",
+      "license": "none",
+      "stars": 2,
+      "last_activity": "2026-05-15",
+      "summary": "Agent skill (/AMLCTF) that asks for country and industry then fetches guidance from official regulator websites across 89 jurisdictions and summarises it. No license file."
+    },
+    {
+      "name": "dpia-generator",
+      "url": "https://github.com/wnallen/dpia-generator",
+      "category": "Compliance (privacy)",
+      "license": "MIT",
+      "stars": 9,
+      "last_activity": "2026-11-21",
+      "summary": "Claude Skill that gathers a processing description and drafts a GDPR Art. 35 DPIA, screening each applicable regime's triggers; output is a draft for DPO/counsel review."
+    },
+    {
+      "name": "deutsches-recht-mit-claude",
+      "url": "https://github.com/waldo-van-der-code/deutsches-recht-mit-claude",
+      "category": "Compliance (privacy)",
+      "license": "MIT",
+      "stars": 47,
+      "last_activity": "2026-11-10",
+      "summary": "Three Claude Code skills for German website operators covering DSGVO, BFSG accessibility and consent withdrawal, grounded in statutory text from rechtsinformationen.bund.de."
+    },
+    {
+      "name": "uk-legal-skills",
+      "url": "https://github.com/davendra/uk-legal-skills",
+      "category": "General practice (UK)",
+      "license": "NOASSERTION",
+      "stars": 7,
+      "last_activity": "2026-06-09",
+      "summary": "Claude Code plugin with 38 slash-command skills and 12 agents for England & Wales legal work, tied to statute and case-law sources. License not recognised by SPDX (NOASSERTION)."
+    },
+    {
+      "name": "themis-skills",
+      "url": "https://github.com/Themis-Legal-Framework/themis-skills",
+      "category": "Litigation drafting",
+      "license": "MIT",
+      "stars": 10,
+      "last_activity": "2025-12-28",
+      "summary": "Skill stack for drafting civil litigation pleadings (e.g. draft-complaint, answers, fix lists), jurisdiction-agnostic."
+    },
+    {
+      "name": "bc-family-law-skill",
+      "url": "https://github.com/gabrielbauman/bc-family-law-skill",
+      "category": "Family law",
+      "license": "NOASSERTION",
+      "stars": 2,
+      "last_activity": "2026-11-06",
+      "summary": "Agent skill with practice guides for self-represented litigants in British Columbia family courts, distilled from one real Provincial Court case. License NOASSERTION."
+    },
+    {
+      "name": "family-lawyer-skills",
+      "url": "https://github.com/yiyanli123/family-lawyer-skills",
+      "category": "Family law",
+      "license": "none",
+      "stars": 3,
+      "last_activity": "2026-04-25",
+      "summary": "Triage instruction set for family-law issues in mainland China, usable in Codex, Claude Code, Cursor and similar agents; includes safety/trust notes. No license file."
+    },
+    {
+      "name": "visa-application-skill",
+      "url": "https://github.com/Crylikeabit/visa-application-skill",
+      "category": "Immigration",
+      "license": "MIT",
+      "stars": 2,
+      "last_activity": "2026-04-29",
+      "summary": "Claude Code/Cowork skill that clarifies visa type, researches official policy with citations, assesses DIY viability, prepares materials and drafts documents."
+    },
+    {
+      "name": "uk-visa-application-skill",
+      "url": "https://github.com/Bilaltariq98/uk-visa-application-skill",
+      "category": "Immigration",
+      "license": "MIT",
+      "stars": 0,
+      "last_activity": "2026-11-15",
+      "summary": "Agent Skill (SKILL.md, installable via npx skills) for preparing UK visa/immigration applications with the human making decisions."
+    },
+    {
+      "name": "move-abroad-skill",
+      "url": "https://github.com/VladShifter/move-abroad-skill",
+      "category": "Immigration",
+      "license": "Apache-2.0",
+      "stars": 15,
+      "last_activity": "2026-10-16",
+      "summary": "Free skill that interviews the user and suggests legal relocation routes between countries; delivered as a downloadable markdown skill."
+    },
+    {
+      "name": "exculpata",
+      "url": "https://github.com/Exculpata/exculpata",
+      "category": "Criminal defense",
+      "license": "Apache-2.0",
+      "stars": 3,
+      "last_activity": "2026-12-02",
+      "summary": "Local-first discovery review workspace for criminal defense teams that ingests discovery material and produces cited review output."
+    },
+    {
+      "name": "cn-criminal-defense-skill",
+      "url": "https://github.com/yel66026-stack/cn-criminal-defense-skill",
+      "category": "Criminal defense",
+      "license": "MIT",
+      "stars": 2,
+      "last_activity": "2026-10-15",
+      "summary": "Open-source skill organising mainland-China criminal defense work: intake, client meetings, file review, evidence review, strategy, plea/sentencing and filing review (Chinese)."
+    },
+    {
+      "name": "china-bankruptcy-liquidation-agent",
+      "url": "https://github.com/Attorney-Zhang/china-bankruptcy-liquidation-agent",
+      "category": "Bankruptcy",
+      "license": "MIT",
+      "stars": 8,
+      "last_activity": "2026-09-15",
+      "summary": "Chain of 21 skills covering a Chinese bankruptcy administrator's liquidation workflow from case intake to closing (README in Chinese; README tagline claims are promotional)."
+    },
+    {
+      "name": "Chinese-English-Legal-Translation-Skill",
+      "url": "https://github.com/StefanCHEN2026/Chinese-English-Legal-Translation-Skill",
+      "category": "Legal translation",
+      "license": "NOASSERTION",
+      "stars": 5,
+      "last_activity": "2026-10-24",
+      "summary": "Terminology lookup skill built on the Hong Kong DoJ bilingual glossary (~34,000 terms) plus mainland PRC terms, Latin terms and English-German pairs."
+    },
+    {
+      "name": "foreign-law-research-skill-",
+      "url": "https://github.com/StefanCHEN2026/foreign-law-research-skill-",
+      "category": "Legal research",
+      "license": "MIT",
+      "stars": 20,
+      "last_activity": "2026-11-07",
+      "summary": "Skill for ascertaining foreign law, producing a six-part Ascertainment Opinion and a research log with AI-use disclosure (bilingual README)."
+    },
+    {
+      "name": "imobiliario-diligence",
+      "url": "https://github.com/neimaciel/imobiliario-diligence",
+      "category": "Real estate / Due diligence",
+      "license": "MIT",
+      "stars": 6,
+      "last_activity": "2026-07-02",
+      "summary": "Brazilian property due-diligence skill: title chain from the matricula, certificates for property and sellers, fraud-risk go/no-go report, lease-law notes (Portuguese)."
+    },
+    {
+      "name": "brasil-legal-skills",
+      "url": "https://github.com/AlissonSantos1/brasil-legal-skills",
+      "category": "General practice (Brazil)",
+      "license": "MIT",
+      "stars": 21,
+      "last_activity": "2026-07-19",
+      "summary": "Claude Code plugin covering Brazilian income tax (IRPF), Simples Nacional, CLT employment/severance, consumer law, LGPD and more; labelled advisory/educational."
+    },
+    {
+      "name": "claude-para-abogados",
+      "url": "https://github.com/betobetico/claude-para-abogados",
+      "category": "General practice (Spain)",
+      "license": "Apache-2.0",
+      "stars": 50,
+      "last_activity": "2026-09-30",
+      "summary": "Spanish-law adaptation of Anthropic's claude-for-legal with agents, skills and connectors for commercial, corporate, employment, IP, procedure and privacy work."
+    },
+    {
+      "name": "claude-for-hk-law",
+      "url": "https://github.com/Buildwise-Studios/claude-for-hk-law",
+      "category": "General practice (Hong Kong)",
+      "license": "Apache-2.0",
+      "stars": 7,
+      "last_activity": "2026-06-11",
+      "summary": "Marketplace of 28 Claude plugins for Hong Kong legal work (Basic Law, Companies Ordinance, Employment, etc.); vendor-run with a consulting pitch in the README."
+    },
+    {
+      "name": "legal-assistant-skills",
+      "url": "https://github.com/zh-xx/legal-assistant-skills",
+      "category": "Contract drafting/review",
+      "license": "Apache-2.0",
+      "stars": 182,
+      "last_activity": "2026-04-18",
+      "summary": "Skill collection for Chinese legal work including contract-review (annotated comments), contract-gen (full contract from deal context) and others; Apache-2.0."
+    },
+    {
+      "name": "deslop",
+      "url": "https://github.com/fayerman-source/deslop",
+      "category": "Legal writing",
+      "license": "MIT",
+      "stars": 31,
+      "last_activity": "2026-10-23",
+      "summary": "Portable skill applying plain-English drafting rules to audit and rewrite contracts, briefs, memos and letters while preserving terms of art."
+    },
+    {
+      "name": "bettercallclaude",
+      "url": "https://github.com/fedec65/bettercallclaude",
+      "category": "General practice (Switzerland)",
+      "license": "AGPL-3.0",
+      "stars": 52,
+      "last_activity": "2026-11-28",
+      "summary": "Cowork Desktop plugin for Swiss lawyers with Swiss legal database integration, multilingual (DE/FR/IT/EN) analysis; AGPL-3.0."
     }
   ],
   "additional_tools": [
@@ -1370,6 +1667,483 @@
       "stars": 360,
       "last_activity": "2026-12-02",
       "summary": "Taiwan legal MCP server and CLI for searching judgments, statutes, administrative interpretations and labor rulings."
+    },
+    {
+      "name": "Alhwyn/canlii-mcp",
+      "url": "https://github.com/Alhwyn/canlii-mcp",
+      "category": "mcp-server",
+      "license": "MIT",
+      "stars": 28,
+      "last_activity": "2026-07-24",
+      "summary": "MCP server that exposes the CanLII API so assistants can look up Canadian case law and legislation."
+    },
+    {
+      "name": "Vaquill-AI/canlii-mcp",
+      "url": "https://github.com/Vaquill-AI/canlii-mcp",
+      "category": "mcp-server",
+      "license": "MIT",
+      "stars": 10,
+      "last_activity": "2026-10-26",
+      "summary": "MCP server for the CanLII database, also available as a hosted endpoint, usable from Claude, Cursor and VS Code."
+    },
+    {
+      "name": "vanga/indian-high-court-judgments",
+      "url": "https://github.com/vanga/indian-high-court-judgments",
+      "category": "case-law-data",
+      "license": "No license file",
+      "stars": 110,
+      "last_activity": "2026-11-23",
+      "summary": "Scraper code plus an open dataset (published on AWS Open Data) of Indian High Court judgments."
+    },
+    {
+      "name": "vanga/indian-supreme-court-judgments",
+      "url": "https://github.com/vanga/indian-supreme-court-judgments",
+      "category": "case-law-data",
+      "license": "CC-BY-4.0",
+      "stars": 103,
+      "last_activity": "2026-10-14",
+      "summary": "Scraper code and an AWS Open Data dataset of Supreme Court of India judgments, CC-BY-4.0."
+    },
+    {
+      "name": "thinkscoop-technologies/courtmesh-mcp",
+      "url": "https://github.com/thinkscoop-technologies/courtmesh-mcp",
+      "category": "mcp-server",
+      "license": "MIT",
+      "stars": 1,
+      "last_activity": "2026-12-02",
+      "summary": "MCP server giving MCP clients search and retrieval of Indian court judgments through the CourtMesh API."
+    },
+    {
+      "name": "cyanheads/eur-lex-mcp-server",
+      "url": "https://github.com/cyanheads/eur-lex-mcp-server",
+      "category": "mcp-server",
+      "license": "Apache-2.0",
+      "stars": 14,
+      "last_activity": "2026-11-18",
+      "summary": "MCP server for EU legislation, CJEU case law and treaties, with traversal of the CELLAR relationship graph and EuroVoc lookups."
+    },
+    {
+      "name": "PLANIT-TECH/primamcp",
+      "url": "https://github.com/PLANIT-TECH/primamcp",
+      "category": "mcp-server",
+      "license": "MIT",
+      "stars": 11,
+      "last_activity": "2026-11-27",
+      "summary": "MCP server serving German and EU law with citable text from official sources, refreshed daily."
+    },
+    {
+      "name": "tseidl/eurlex-builder",
+      "url": "https://github.com/tseidl/eurlex-builder",
+      "category": "case-law-data",
+      "license": "MIT",
+      "stars": 9,
+      "last_activity": "2026-10-17",
+      "summary": "CLI that builds structured datasets from EUR-Lex legislative documents."
+    },
+    {
+      "name": "SFHAJJI/lex-corpus-eu-eurlex",
+      "url": "https://github.com/SFHAJJI/lex-corpus-eu-eurlex",
+      "category": "case-law-data",
+      "license": "CC-BY-4.0",
+      "stars": 5,
+      "last_activity": "2026-08-26",
+      "summary": "Reviewed temporal corpus of EU law from EUR-Lex and Cellar with English/French expressions and consolidations, CC-BY-4.0."
+    },
+    {
+      "name": "rboarescu/legislatie-ro-mcp",
+      "url": "https://github.com/rboarescu/legislatie-ro-mcp",
+      "category": "mcp-server",
+      "license": "MIT",
+      "stars": 3,
+      "last_activity": "2026-10-29",
+      "summary": "MCP server and agent skill for up-to-date consolidated Romanian legislation from legislatie.just.ro and EU sources."
+    },
+    {
+      "name": "pylegifrance/pylegifrance",
+      "url": "https://github.com/pylegifrance/pylegifrance",
+      "category": "case-law-data",
+      "license": "MIT",
+      "stars": 62,
+      "last_activity": "2026-11-04",
+      "summary": "Python library that simplifies querying Legifrance content through its official API."
+    },
+    {
+      "name": "lexifina/global-law",
+      "url": "https://github.com/lexifina/global-law",
+      "category": "case-law-data",
+      "license": "Non-standard / unverified",
+      "stars": 2363,
+      "last_activity": "2026-12-02",
+      "summary": "Git-based repository of the world's law where each provision is versioned by date, with per-country sibling repos."
+    },
+    {
+      "name": "nickvido/us-code",
+      "url": "https://github.com/nickvido/us-code",
+      "category": "case-law-data",
+      "license": "No license file",
+      "stars": 376,
+      "last_activity": "2026-04-02",
+      "summary": "United States Code stored as a Git repository so amendment history appears as commits and diffs (data from 2013)."
+    },
+    {
+      "name": "legalize-kr/precedent-kr",
+      "url": "https://github.com/legalize-kr/precedent-kr",
+      "category": "case-law-data",
+      "license": "No license file",
+      "stars": 139,
+      "last_activity": "2026-12-01",
+      "summary": "South Korean court precedents as Markdown files in Git, with decision date as commit date."
+    },
+    {
+      "name": "legalize-dev/legalize-uk",
+      "url": "https://github.com/legalize-dev/legalize-uk",
+      "category": "case-law-data",
+      "license": "Non-standard / unverified",
+      "stars": 8,
+      "last_activity": "2026-11-30",
+      "summary": "UK legislation (ukpga, asp, asc, anaw, mwa, nia) as version-controlled Markdown in Git."
+    },
+    {
+      "name": "librejustice/librejustice",
+      "url": "https://github.com/librejustice/librejustice",
+      "category": "case-law-data",
+      "license": "Apache-2.0",
+      "stars": 41,
+      "last_activity": "2026-12-01",
+      "summary": "Open search engine over case law and legal texts of several European countries (France, Switzerland, Belgium and others)."
+    },
+    {
+      "name": "leorochasf/garimpo-mcp",
+      "url": "https://github.com/leorochasf/garimpo-mcp",
+      "category": "mcp-server",
+      "license": "MIT",
+      "stars": 28,
+      "last_activity": "2026-10-30",
+      "summary": "MCP server for searching Brazilian case law, an unofficial client of the JurisprudenciaIA service."
+    },
+    {
+      "name": "mcp-dir/jus-mcp",
+      "url": "https://github.com/mcp-dir/jus-mcp",
+      "category": "mcp-server",
+      "license": "MIT",
+      "stars": 21,
+      "last_activity": "2026-08-30",
+      "summary": "Single MCP server covering Brazilian legal data: court cases, publications, case law and certificates."
+    },
+    {
+      "name": "criptogus/juridico-open",
+      "url": "https://github.com/criptogus/juridico-open",
+      "category": "case-law-data",
+      "license": "MIT",
+      "stars": 29,
+      "last_activity": "2026-12-01",
+      "summary": "Versioned Brazilian legislation plus open agent skills with verifiable sources."
+    },
+    {
+      "name": "emidio-trancoso/advocacia-aberta",
+      "url": "https://github.com/emidio-trancoso/advocacia-aberta",
+      "category": "other",
+      "license": "MIT",
+      "stars": 111,
+      "last_activity": "2026-11-30",
+      "summary": "Open, agent-executable legal method for Brazil with a curated base of STF/STJ decisions, legislation and precedent themes."
+    },
+    {
+      "name": "ComputingVictor/MCP-CENDOJ",
+      "url": "https://github.com/ComputingVictor/MCP-CENDOJ",
+      "category": "mcp-server",
+      "license": "No license file",
+      "stars": 18,
+      "last_activity": "2026-11-15",
+      "summary": "MCP server that automates access to Spanish judicial decisions in the CENDOJ database with advanced filters."
+    },
+    {
+      "name": "floleuerer/deutsche-rechtsprechung-mcp",
+      "url": "https://github.com/floleuerer/deutsche-rechtsprechung-mcp",
+      "category": "mcp-server",
+      "license": "MIT",
+      "stars": 27,
+      "last_activity": "2026-08-16",
+      "summary": "MCP server querying German court decisions from rechtsprechung-im-internet.de."
+    },
+    {
+      "name": "matematicsolutions/de-eli-mcp",
+      "url": "https://github.com/matematicsolutions/de-eli-mcp",
+      "category": "mcp-server",
+      "license": "Apache-2.0",
+      "stars": 4,
+      "last_activity": "2026-11-21",
+      "summary": "MCP server for German federal legislation (NeuRIS) and case law across court levels."
+    },
+    {
+      "name": "paulieb89/bailii-mcp",
+      "url": "https://github.com/paulieb89/bailii-mcp",
+      "category": "mcp-server",
+      "license": "Non-standard / unverified",
+      "stars": 7,
+      "last_activity": "2026-11-19",
+      "summary": "MCP server searching BAILII UK court judgments and returning full text with section extraction."
+    },
+    {
+      "name": "legislation/legislation-mcp-ts",
+      "url": "https://github.com/legislation/legislation-mcp-ts",
+      "category": "mcp-server",
+      "license": "Non-standard / unverified",
+      "stars": 8,
+      "last_activity": "2026-11-08",
+      "summary": "TypeScript MCP server for legislation.gov.uk."
+    },
+    {
+      "name": "edithatogo/legislation",
+      "url": "https://github.com/edithatogo/legislation",
+      "category": "case-law-data",
+      "license": "Apache-2.0",
+      "stars": 15,
+      "last_activity": "2026-11-24",
+      "summary": "CLI for searching and retrieving New Zealand legislation data."
+    },
+    {
+      "name": "open-legal-products/mike",
+      "url": "https://github.com/open-legal-products/mike",
+      "category": "legal-ai-app",
+      "license": "AGPL-3.0",
+      "stars": 4548,
+      "last_activity": "2026-12-01",
+      "summary": "Open-source legal AI platform (AGPL-3.0) for AI-assisted legal work."
+    },
+    {
+      "name": "shmsoft/FreeEed",
+      "url": "https://github.com/shmsoft/FreeEed",
+      "category": "legal-ai-app",
+      "license": "Apache-2.0",
+      "stars": 155,
+      "last_activity": "2026-11-20",
+      "summary": "Open-source eDiscovery tool for processing and culling electronically stored information."
+    },
+    {
+      "name": "ICIJ/extract",
+      "url": "https://github.com/ICIJ/extract",
+      "category": "other",
+      "license": "MIT",
+      "stars": 257,
+      "last_activity": "2026-11-23",
+      "summary": "Parallelised command-line tool for content extraction (OCR and text) from large document sets, built by ICIJ for investigations."
+    },
+    {
+      "name": "LexStack-AI/LexReviewer",
+      "url": "https://github.com/LexStack-AI/LexReviewer",
+      "category": "legal-ai-app",
+      "license": "No license file",
+      "stars": 23,
+      "last_activity": "2026-03-16",
+      "summary": "Legal document review engine that ingests PDFs, uses hybrid RAG retrieval and answers questions with citations."
+    },
+    {
+      "name": "clawnify/OpenCounsel",
+      "url": "https://github.com/clawnify/OpenCounsel",
+      "category": "legal-ai-app",
+      "license": "MIT",
+      "stars": 3,
+      "last_activity": "2026-12-01",
+      "summary": "Open-source matter-scoped legal document review tool in which citations are verified against source."
+    },
+    {
+      "name": "accordproject/template-archive",
+      "url": "https://github.com/accordproject/template-archive",
+      "category": "other",
+      "license": "Apache-2.0",
+      "stars": 382,
+      "last_activity": "2026-10-20",
+      "summary": "Accord Project's smart legal contract and templating system, with a template archive format."
+    },
+    {
+      "name": "SuffolkLITLab/docassemble-ALWeaver",
+      "url": "https://github.com/SuffolkLITLab/docassemble-ALWeaver",
+      "category": "legal-ai-app",
+      "license": "MIT",
+      "stars": 30,
+      "last_activity": "2026-11-20",
+      "summary": "Tool that generates draft docassemble interviews from existing PDF or DOCX forms."
+    },
+    {
+      "name": "SuffolkLITLab/docassemble-ALToolbox",
+      "url": "https://github.com/SuffolkLITLab/docassemble-ALToolbox",
+      "category": "other",
+      "license": "MIT",
+      "stars": 20,
+      "last_activity": "2026-11-30",
+      "summary": "Utility functions, classes and web components for docassemble interviews."
+    },
+    {
+      "name": "SuffolkLITLab/courtformsonline.org",
+      "url": "https://github.com/SuffolkLITLab/courtformsonline.org",
+      "category": "other",
+      "license": "MIT",
+      "stars": 3,
+      "last_activity": "2026-11-29",
+      "summary": "Code for the Court Forms Online index of guided court-form interviews."
+    },
+    {
+      "name": "freelawproject/courtlistener-api-client",
+      "url": "https://github.com/freelawproject/courtlistener-api-client",
+      "category": "other",
+      "license": "BSD-2-Clause",
+      "stars": 33,
+      "last_activity": "2026-11-30",
+      "summary": "Official Free Law Project Python SDK for the CourtListener API."
+    },
+    {
+      "name": "blakeox/courtlistener-mcp",
+      "url": "https://github.com/blakeox/courtlistener-mcp",
+      "category": "mcp-server",
+      "license": "MIT",
+      "stars": 16,
+      "last_activity": "2026-11-19",
+      "summary": "MCP server bridging LLMs to the CourtListener API for opinions, dockets and court records."
+    },
+    {
+      "name": "john-walkoe/courtlistener_citations_mcp",
+      "url": "https://github.com/john-walkoe/courtlistener_citations_mcp",
+      "category": "mcp-server",
+      "license": "MIT",
+      "stars": 5,
+      "last_activity": "2026-04-13",
+      "summary": "MCP server that validates legal citations against CourtListener's opinion database to catch hallucinated cases."
+    },
+    {
+      "name": "legal-ontologies-foundry/legal-ontologies-foundry.github.io",
+      "url": "https://github.com/legal-ontologies-foundry/legal-ontologies-foundry.github.io",
+      "category": "other",
+      "license": "Non-standard / unverified",
+      "stars": 19,
+      "last_activity": "2026-12-02",
+      "summary": "Collaborative foundry of open, interoperable legal ontologies and design patterns."
+    },
+    {
+      "name": "mattshuttle/bar-exam-mcp",
+      "url": "https://github.com/mattshuttle/bar-exam-mcp",
+      "category": "mcp-server",
+      "license": "No license file",
+      "stars": 0,
+      "last_activity": "2026-03-26",
+      "summary": "MCP server offering bar-exam prep tools: issue spotting, rule retrieval, practice questions and essay grading."
+    },
+    {
+      "name": "laws-africa/indigo",
+      "url": "https://github.com/laws-africa/indigo",
+      "category": "other",
+      "license": "Non-standard / unverified",
+      "stars": 78,
+      "last_activity": "2026-12-02",
+      "summary": "Indigo platform for publishing and consolidating legislation as Akoma Ntoso, used by African governments and LIIs."
+    },
+    {
+      "name": "laws-africa/peachjam",
+      "url": "https://github.com/laws-africa/peachjam",
+      "category": "case-law-data",
+      "license": "GPL-3.0",
+      "stars": 9,
+      "last_activity": "2026-12-01",
+      "summary": "Public legal information research platform that powers AfricanLII-style sites."
+    },
+    {
+      "name": "lexml/jsonix-lexml",
+      "url": "https://github.com/lexml/jsonix-lexml",
+      "category": "other",
+      "license": "GPL-2.0",
+      "stars": 4,
+      "last_activity": "2026-11-04",
+      "summary": "Converts Brazil's LexML XML legislation format to and from JSON."
+    },
+    {
+      "name": "TBI-AI-Incubator/codify",
+      "url": "https://github.com/TBI-AI-Incubator/codify",
+      "category": "other",
+      "license": "Apache-2.0",
+      "stars": 15,
+      "last_activity": "2026-12-01",
+      "summary": "Pipeline that turns a statute book into Akoma Ntoso: acquisition, transcription, structuring and retrieval."
+    },
+    {
+      "name": "tamnd/luatdo",
+      "url": "https://github.com/tamnd/luatdo",
+      "category": "case-law-data",
+      "license": "MIT",
+      "stars": 7,
+      "last_activity": "2026-08-19",
+      "summary": "Vietnamese legal knowledge graph built by deterministic parsing and ontology-constrained LLM extraction, exported to Neo4j."
+    },
+    {
+      "name": "eliask/lawvm",
+      "url": "https://github.com/eliask/lawvm",
+      "category": "other",
+      "license": "MIT",
+      "stars": 14,
+      "last_activity": "2026-07-12",
+      "summary": "Compiles amendment acts into auditable point-in-time legal text states."
+    },
+    {
+      "name": "isaacus-dev/legal-rag-bench",
+      "url": "https://github.com/isaacus-dev/legal-rag-bench",
+      "category": "other",
+      "license": "MIT",
+      "stars": 10,
+      "last_activity": "2026-03-03",
+      "summary": "Reasoning-intensive benchmark for evaluating end-to-end legal RAG systems."
+    },
+    {
+      "name": "mikeethanh/Vietnamese-Legal-Chatbot-RAG-System",
+      "url": "https://github.com/mikeethanh/Vietnamese-Legal-Chatbot-RAG-System",
+      "category": "legal-ai-app",
+      "license": "MIT",
+      "stars": 21,
+      "last_activity": "2026-03-23",
+      "summary": "Vietnamese legal chatbot using retrieval-augmented generation over legal documents."
+    },
+    {
+      "name": "willjobs/regulations-public-comments",
+      "url": "https://github.com/willjobs/regulations-public-comments",
+      "category": "other",
+      "license": "MIT",
+      "stars": 28,
+      "last_activity": "2026-03-10",
+      "summary": "Python API wrapper for downloading public comments, documents and dockets from Regulations.gov v4."
+    },
+    {
+      "name": "Cornell LII",
+      "url": "https://www.law.cornell.edu/",
+      "category": "case-law-data",
+      "license": "Site terms apply; no licence shown",
+      "stars": null,
+      "last_activity": "2026-12-01",
+      "summary": "Free online US legal reference: Wex dictionary, U.S. Code, CFR, Constitution, Supreme Court Bulletin and state law. No explicit date; live fetch on 2026-12-01 showed current content."
+    },
+    {
+      "name": "AfricanLII",
+      "url": "https://africanlii.org/en/",
+      "category": "case-law-data",
+      "license": "Site terms; no licence shown",
+      "stars": null,
+      "last_activity": "2026-10-08",
+      "summary": "Open legal research platform run by UCT AfricanLII and Laws.Africa; publishes AU law, regional court judgments and links to national LIIs; latest judgment seen 2026-10-08."
+    },
+    {
+      "name": "Open Law Africa",
+      "url": "https://www.openlawafrica.org/",
+      "category": "other",
+      "license": "Site terms; no licence shown",
+      "stars": null,
+      "last_activity": "2026-10-31",
+      "summary": "Community supporting open legal information projects in about 15 African countries; blog latest post dated 2026-10-31."
+    },
+    {
+      "name": "BAILII",
+      "url": "https://www.bailii.org/",
+      "category": "case-law-data",
+      "license": "Site terms apply",
+      "stars": null,
+      "last_activity": "2026-07-09",
+      "summary": "British and Irish Legal Information Institute offering free access to UK/Irish case law, legislation and EU case law; most recent dated item on homepage is 2026-07-09 (no site-wide update date)."
     }
   ],
   "casebooks_and_case_law": {
@@ -1679,6 +2453,24 @@
         "stars": null,
         "last_activity": "2026-12-01",
         "summary": "Nonprofit consortium of law schools offering free interactive lessons and open casebooks; site live."
+      },
+      {
+        "name": "SuffolkLITLab/legal-tech-class",
+        "url": "https://github.com/SuffolkLITLab/legal-tech-class",
+        "category": "education",
+        "license": "Non-standard / unverified",
+        "stars": 34,
+        "last_activity": "2026-11-04",
+        "summary": "Course materials for a law school class built around the docassemble platform."
+      },
+      {
+        "name": "CALI list of free/open casebooks",
+        "url": "https://www.cali.org/content/list-freeopen-casebooks",
+        "category": "open-casebook",
+        "license": "Varies per casebook (page (c) CALI)",
+        "stars": null,
+        "last_activity": "2026-01-21",
+        "summary": "Curated list of non-CALI free or open US casebooks by subject; page last updated 2026-01-21, newest entry Religion in the Law 2nd ed. (Jan 2026)."
       }
     ],
     "unmaintained": [
