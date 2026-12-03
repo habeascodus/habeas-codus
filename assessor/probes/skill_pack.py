@@ -1,4 +1,6 @@
-"""Capability probe for legal AI agent skill packs & playbooks (e.g., anthropics/knowledge-work-plugins)."""
+"""Static structure check for legal agent skill packs (e.g., anthropics/knowledge-work-plugins).
+
+This does NOT test output quality: it only reads files. It reports STATIC, with no score."""
 
 from __future__ import annotations
 
@@ -37,7 +39,7 @@ def run_probe(manifest: TargetManifest, env: ProvisionedEnv, fixtures_dir: Path)
 
     assertions.append(
         AssertionResult(
-            name="valid_plugin_manifest_structure",
+            name="structure_plugin_manifest_present",
             passed=plugin_meta_ok and len(md_files) >= 3,
             detail=f"Found valid `.claude-plugin/plugin.json` and {len(md_files)} Markdown skill/doc files",
             metric_value=len(md_files),
@@ -53,7 +55,7 @@ def run_probe(manifest: TargetManifest, env: ProvisionedEnv, fixtures_dir: Path)
     triage_ok = all(color in lowered for color in ("green", "yellow", "red"))
     assertions.append(
         AssertionResult(
-            name="playbook_triage_and_clause_coverage",
+            name="structure_mentions_triage_tiers_and_clause_topics",
             passed=triage_ok and len(covered_topics) >= 2,
             detail=(
                 f"Covers Green/Yellow/Red escalation tiers and {len(covered_topics)}/{len(topics)} "
@@ -67,7 +69,7 @@ def run_probe(manifest: TargetManifest, env: ProvisionedEnv, fixtures_dir: Path)
     disclaimer_ok = "not legal advice" in lowered or "not constitute legal advice" in lowered or "licensed" in lowered
     assertions.append(
         AssertionResult(
-            name="local_playbook_customization_and_disclaimer",
+            name="structure_mentions_playbook_and_disclaimer",
             passed=local_override_ok and disclaimer_ok,
             detail="Supports local Markdown playbook configuration and includes attorney verification notice",
         )
@@ -81,7 +83,7 @@ def run_probe(manifest: TargetManifest, env: ProvisionedEnv, fixtures_dir: Path)
 
     assertions.append(
         AssertionResult(
-            name="mcp_connector_definitions_present",
+            name="structure_mcp_connector_file_present",
             passed=mcp_json_path.exists(),
             detail=f"Inspectable `.mcp.json` declares {len(mcp_connectors)} connector entries: {mcp_connectors}",
             metric_value=mcp_connectors,
@@ -89,29 +91,22 @@ def run_probe(manifest: TargetManifest, env: ProvisionedEnv, fixtures_dir: Path)
     )
 
     passed_count = sum(1 for a in assertions if a.passed)
-    functional_score = round((passed_count / len(assertions)) * 100.0, 1)
-    scores = DimensionScores(
-        reproducibility=100.0,
-        interface_surface=90.0,
-        functional_accuracy=functional_score,
-        confidentiality_posture=95.0,  # Pure local markdown skill specs; optional external MCP connectors documented
-        attorney_ergonomics=95.0,
-    )
+    scores = DimensionScores()  # nothing was executed, so nothing is scored
     findings.append(
         f"Inspected `legal/` plugin at commit `{env.commit_sha[:10]}` across {len(md_files)} Markdown files."
     )
     findings.append(
-        "Provides structured Green/Yellow/Red contract & NDA triage prompts with local playbook support, "
-        "requiring an LLM agent runtime (Claude Cowork / Claude Code / MCP client) to execute."
+        f"Static check only: {passed_count}/{len(assertions)} structure checks found expected files and keywords. "
+        "Skill output quality (e.g. contract-review accuracy) was NOT tested; that needs an LLM run against graded fixtures."
     )
 
     return {
-        "status": "PASS" if passed_count == len(assertions) else "PARTIAL",
+        "status": "STATIC",
         "scores": scores,
-        "overall_score": scores.weighted_total(),
+        "overall_score": None,
         "assertions": assertions,
         "discovered_surface": discovered,
-        "offline_verified": True,
+        "offline_verified": False,  # not tested: nothing was run
         "summary_findings": findings,
         "probe_duration_seconds": round(time.monotonic() - t0, 2),
     }

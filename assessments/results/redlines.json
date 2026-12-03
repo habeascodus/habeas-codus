@@ -6,7 +6,7 @@
   "probe_type": "text_redline",
   "assessed_at_utc": "2026-12-02T05:00:50Z",
   "commit_sha": "e3b8e01795553ba47c80b2accba7835a3a1cd45e",
-  "execution_mode": "uv-ephemeral-sandbox",
+  "execution_mode": "host-venv (not isolated)",
   "license": "MIT",
   "cold_start_seconds": 1.66,
   "probe_duration_seconds": 0.6,
@@ -15,10 +15,10 @@
     "reproducibility": 100.0,
     "interface_surface": 95.0,
     "functional_accuracy": 100.0,
-    "confidentiality_posture": 100.0,
-    "attorney_ergonomics": 80.0
+    "confidentiality_posture": null,
+    "attorney_ergonomics": null
   },
-  "overall_score": 97.2,
+  "overall_score": 99.0,
   "assertions": [
     {
       "name": "inline_redline_markers_generated",
@@ -65,7 +65,7 @@
   },
   "offline_verified": true,
   "summary_findings": [
-    "Provisioned `redlines` offline in 1.66s at commit `e3b8e01795`.",
+    "Provisioned `redlines` in 1.66s at commit `e3b8e01795`.",
     "Produces accurate inline HTML/Markdown/JSON diffs for clause comparison UIs, though unlike `adeu`, it targets text/Markdown rather than native OOXML `.docx` Track Changes."
   ]
 }

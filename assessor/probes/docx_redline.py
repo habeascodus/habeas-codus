@@ -204,15 +204,12 @@ def run_probe(manifest: TargetManifest, env: ProvisionedEnv, fixtures_dir: Path)
     repro_score = 100.0 if env.cold_start_seconds < 60 else 85.0
     surface_score = 100.0 if (mcp_init_ok and len(mcp_tools) >= 4) else 70.0
     offline_verified = extracted_ok and mcp_read_ok and redline_roundtrip_ok
-    conf_score = 100.0 if offline_verified else 60.0
-    ergonomics_score = 95.0 if ooxml_stats.get("comment_count", 0) >= 2 else 85.0
 
     scores = DimensionScores(
         reproducibility=repro_score,
         interface_surface=surface_score,
         functional_accuracy=functional_score,
-        confidentiality_posture=conf_score,
-        attorney_ergonomics=ergonomics_score,
+        # confidentiality and ergonomics are not measured by this probe
     )
     overall = scores.weighted_total()
     status = "PASS" if passed_count == len(assertions) else ("PARTIAL" if passed_count > 0 else "FAIL")

@@ -6,7 +6,7 @@
   "probe_type": "mcp_protocol",
   "assessed_at_utc": "2026-12-02T05:04:58Z",
   "commit_sha": "9078d090ebc16b9bbd15e8034327b9adad6c5223",
-  "execution_mode": "uv-ephemeral-sandbox",
+  "execution_mode": "host-venv (not isolated)",
   "license": "MIT",
   "cold_start_seconds": 1.63,
   "probe_duration_seconds": 3.25,
@@ -15,10 +15,10 @@
     "reproducibility": 100.0,
     "interface_surface": 100.0,
     "functional_accuracy": 100.0,
-    "confidentiality_posture": 85.0,
-    "attorney_ergonomics": 85.0
+    "confidentiality_posture": null,
+    "attorney_ergonomics": null
   },
-  "overall_score": 96.2,
+  "overall_score": 100.0,
   "assertions": [
     {
       "name": "mcp_stdio_initialize_handshake",

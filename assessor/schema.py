@@ -6,6 +6,8 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 
+# Dimensions a probe does not actually measure are left as None and excluded;
+# the remaining weights are renormalized, so a score never includes made-up numbers.
 WEIGHTS: dict[str, float] = {
     "reproducibility": 0.20,
     "interface_surface": 0.15,
@@ -43,21 +45,21 @@ class AssertionResult:
 
 @dataclass
 class DimensionScores:
-    reproducibility: float
-    interface_surface: float
-    functional_accuracy: float
-    confidentiality_posture: float
-    attorney_ergonomics: float
+    reproducibility: float | None = None
+    interface_surface: float | None = None
+    functional_accuracy: float | None = None
+    confidentiality_posture: float | None = None
+    attorney_ergonomics: float | None = None
 
-    def weighted_total(self) -> float:
-        total = (
-            self.reproducibility * WEIGHTS["reproducibility"]
-            + self.interface_surface * WEIGHTS["interface_surface"]
-            + self.functional_accuracy * WEIGHTS["functional_accuracy"]
-            + self.confidentiality_posture * WEIGHTS["confidentiality_posture"]
-            + self.attorney_ergonomics * WEIGHTS["attorney_ergonomics"]
-        )
-        return round(total, 1)
+    def weighted_total(self) -> float | None:
+        """Weighted mean over measured dimensions only; None if nothing was measured."""
+        num = den = 0.0
+        for name, weight in WEIGHTS.items():
+            value = getattr(self, name)
+            if value is not None:
+                num += value * weight
+                den += weight
+        return round(num / den, 1) if den else None
 
 
 @dataclass
@@ -73,9 +75,9 @@ class CapabilityReport:
     license: str
     cold_start_seconds: float
     probe_duration_seconds: float
-    status: str  # PASS | PARTIAL | FAIL
+    status: str  # PASS | PARTIAL | FAIL | STATIC (structure checked, behavior not run)
     scores: DimensionScores
-    overall_score: float
+    overall_score: float | None
     assertions: list[AssertionResult]
     discovered_surface: dict[str, Any]
     offline_verified: bool

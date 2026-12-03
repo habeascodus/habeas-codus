@@ -6,19 +6,19 @@
   "probe_type": "mcp_protocol",
   "assessed_at_utc": "2026-12-02T05:03:51Z",
   "commit_sha": "e726301bfdc7d21c8c898bf8642e1cb7caa5eb53",
-  "execution_mode": "uv-ephemeral-sandbox",
+  "execution_mode": "host-venv (not isolated)",
   "license": "AGPL-3.0",
   "cold_start_seconds": 1.23,
   "probe_duration_seconds": 1.26,
   "status": "FAIL",
   "scores": {
-    "reproducibility": 35.0,
+    "reproducibility": 0.0,
     "interface_surface": 0.0,
     "functional_accuracy": 0.0,
-    "confidentiality_posture": 50.0,
-    "attorney_ergonomics": 50.0
+    "confidentiality_posture": null,
+    "attorney_ergonomics": null
   },
-  "overall_score": 19.5,
+  "overall_score": 0.0,
   "assertions": [
     {
       "name": "mcp_stdio_initialize_handshake",

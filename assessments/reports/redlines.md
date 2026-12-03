@@ -5,9 +5,10 @@
 * **License:** `MIT`
 * **Assessed At (UTC):** `2026-12-02T05:00:50Z`
 * **Target Commit SHA:** `e3b8e01795553ba47c80b2accba7835a3a1cd45e`
-* **Execution Sandbox:** `uv-ephemeral-sandbox`
-* **Overall Capability Score:** **97.2 / 100** (`PASS`)
-* **Offline / Air-Gapped Execution Verified:** `YES`
+* **Execution Sandbox:** `host-venv (not isolated)`
+* **Result:** `PASS` · assertions passed: **4/4** · smoke-test score: 99.0/100
+* **Scoring note:** only measured dimensions count; unmeasured ones are shown as `not measured`. This is a smoke test on a few synthetic fixtures, not an accuracy benchmark.
+* **Ran Without Network Access (best effort, proxy-blocked):** `YES`
 * **Cold Start / Probe Duration:** `1.66s` / `0.6s`
 
 ---
@@ -18,13 +19,13 @@
 | :--- | :---: | :---: |
 | Reproducibility & Cold Start | 20% | 100.0 |
 | Interface & Protocol Surface | 15% | 95.0 |
-| Functional Capability & Accuracy | 40% | 100.0 |
-| Confidentiality & Offline Posture | 15% | 100.0 |
-| Attorney Ergonomics & Provenance | 10% | 80.0 |
+| Functional Checks (fraction of assertions passed) | 40% | 100.0 |
+| Confidentiality & Offline Posture | 15% | not measured |
+| Attorney Ergonomics & Provenance | 10% | not measured |
 
 ## Key Empirical Findings
 
-* Provisioned `redlines` offline in 1.66s at commit `e3b8e01795`.
+* Provisioned `redlines` in 1.66s at commit `e3b8e01795`.
 * Produces accurate inline HTML/Markdown/JSON diffs for clause comparison UIs, though unlike `adeu`, it targets text/Markdown rather than native OOXML `.docx` Track Changes.
 
 ## Probe Assertions

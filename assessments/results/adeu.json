@@ -6,7 +6,7 @@
   "probe_type": "docx_redline",
   "assessed_at_utc": "2026-12-02T05:03:33Z",
   "commit_sha": "7446d28ab28d4b6ae3ebdfbd264625d8e779305f",
-  "execution_mode": "uv-ephemeral-sandbox",
+  "execution_mode": "host-venv (not isolated)",
   "license": "MIT",
   "cold_start_seconds": 2.37,
   "probe_duration_seconds": 4.75,
@@ -15,10 +15,10 @@
     "reproducibility": 100.0,
     "interface_surface": 100.0,
     "functional_accuracy": 100.0,
-    "confidentiality_posture": 100.0,
-    "attorney_ergonomics": 85.0
+    "confidentiality_posture": null,
+    "attorney_ergonomics": null
   },
-  "overall_score": 98.5,
+  "overall_score": 100.0,
   "assertions": [
     {
       "name": "cli_extract_counterparty_docx",

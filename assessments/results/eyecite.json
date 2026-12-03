@@ -6,19 +6,19 @@
   "probe_type": "citations",
   "assessed_at_utc": "2026-12-02T04:59:46Z",
   "commit_sha": "5785fca804c29f521514c658d4f7295c24fd31ba",
-  "execution_mode": "uv-ephemeral-sandbox",
+  "execution_mode": "host-venv (not isolated)",
   "license": "BSD-2-Clause",
   "cold_start_seconds": 2.75,
   "probe_duration_seconds": 0.95,
   "status": "PASS",
   "scores": {
     "reproducibility": 100.0,
-    "interface_surface": 95.0,
+    "interface_surface": null,
     "functional_accuracy": 100.0,
-    "confidentiality_posture": 100.0,
-    "attorney_ergonomics": 90.0
+    "confidentiality_posture": null,
+    "attorney_ergonomics": null
   },
-  "overall_score": 98.2,
+  "overall_score": 100.0,
   "assertions": [
     {
       "name": "full_case_citation_recall",
@@ -96,7 +96,7 @@
   },
   "offline_verified": true,
   "summary_findings": [
-    "Provisioned `eyecite` offline in 2.75s at commit `5785fca804`.",
+    "Provisioned `eyecite` in 2.75s at commit `5785fca804`.",
     "Extracted 9 total citations with 100% recall on U.S. Reports, federal statutes/CFR, and antecedent resolution for `Id.` and `supra`."
   ]
 }

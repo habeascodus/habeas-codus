@@ -136,11 +136,9 @@ def run_probe(manifest: TargetManifest, env: ProvisionedEnv, fixtures_dir: Path)
     passed_count = sum(1 for a in assertions if a.passed)
     functional_score = round((passed_count / len(assertions)) * 100.0, 1)
     scores = DimensionScores(
-        reproducibility=100.0,
-        interface_surface=95.0,
+        reproducibility=100.0,  # measured: installed and ran
         functional_accuracy=functional_score,
-        confidentiality_posture=100.0,
-        attorney_ergonomics=90.0,
+        # interface, confidentiality and ergonomics are not measured by this probe
     )
     findings.append(
         f"Provisioned `eyecite` offline in {env.cold_start_seconds}s at commit `{env.commit_sha[:10]}`."

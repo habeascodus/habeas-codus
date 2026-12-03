@@ -1,4 +1,10 @@
-"""Isolated provisioning & execution sandbox (Docker when available, ephemeral uv/node otherwise)."""
+"""Provisioning & execution of assessment targets in a throwaway host virtualenv.
+
+WARNING: this is NOT a security sandbox. Targets are cloned and pip-installed on the host,
+so their install and run code executes with your user privileges. Only assess projects you
+are willing to run, or run the whole assessor inside a disposable VM/container yourself
+(see README). Network blocking below is best-effort proxy blackholing, not enforcement.
+"""
 
 from __future__ import annotations
 
@@ -24,18 +30,6 @@ class ProvisionedEnv:
     execution_mode: str
     cold_start_seconds: float
     install_log: str
-
-
-def docker_available() -> bool:
-    if shutil.which("docker") is None:
-        return False
-    proc = subprocess.run(
-        ["docker", "info", "--format", "{{.ServerVersion}}"],
-        capture_output=True,
-        text=True,
-        timeout=5,
-    )
-    return proc.returncode == 0
 
 
 def find_python_312() -> str:
@@ -119,10 +113,10 @@ def provision_target(
             install_logs.append(res_pip.stdout + res_pip.stderr)
             if res_pip.returncode != 0:
                 raise RuntimeError(f"pip install failed for {slug}:\n{res_pip.stderr}")
-        mode = "docker-isolated" if docker_available() else "uv-ephemeral-sandbox"
+        mode = "host-venv (not isolated)"
     elif install_mode == "repo_only":
         py_bin = Path(py_base)
-        mode = "static-ephemeral-sandbox"
+        mode = "static-read-only (no install, no execution)"
     else:
         raise ValueError(f"Unsupported install_mode: {install_mode}")
 
@@ -141,7 +135,11 @@ def provision_target(
 
 
 def offline_env_vars() -> dict[str, str]:
-    """Return environment overrides that block accidental proxy/API egress during offline probes."""
+    """Best-effort: point proxies at a dead port and blank API keys.
+
+    Code that ignores proxy variables (raw sockets, some HTTP clients) can still reach the
+    network, so a passing run shows "did not need the network in this probe", not "air-gapped".
+    """
     return {
         "HTTP_PROXY": "http://127.0.0.1:9",
         "HTTPS_PROXY": "http://127.0.0.1:9",

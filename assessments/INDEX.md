@@ -1,28 +1,31 @@
 # Legal AI Capability Assessments (`assessor/`)
 
-Inspired by autonomous red-team harnesses like **ARTEX**—which provision software in isolated environments and chain probes to map capabilities—the `habeas-codus` capability assessor provisions open-source legal AI projects in clean sandboxes and tests **functional legal capability, MCP protocol conformance, offline confidentiality posture, and attorney ergonomics** against deterministic synthetic fixtures (rather than searching for security exploits).
+The assessor installs open-source legal AI projects in a throwaway virtualenv and runs small deterministic checks against synthetic fixtures. It is a **smoke test**: it shows whether a project installs, starts, and handles a few known inputs. It does **not** measure accuracy on real matters, and it is **not** a security sandbox (see the warning below).
+
+> [!WARNING]
+> Targets are cloned at HEAD and pip-installed on your machine, so their code runs with your user privileges. Run the assessor inside a disposable VM or container. Network blocking is best-effort proxy blackholing, so a pass means the probe did not need the network, not that the target is air-gapped.
 
 ---
 
 ## Live Assessment Matrix
 
-| Target | Category | License | Commit | Mode | Offline? | Score | Dossier |
+| Target | Category | License | Commit | Mode | Checks Passed | Result | Dossier |
 | :--- | :--- | :--- | :---: | :--- | :---: | :---: | :--- |
-| [Adeu (DOCX Virtual DOM & Redlining MCP)](https://github.com/dealfluence/adeu) | `docx-redlining` | `MIT` | `7446d28` | `uv-ephemeral-sandbox` | Yes | **98.5** (`PASS`) | [Report](reports/adeu.md) |
-| [Eyecite (Free Law Project Citation Parser)](https://github.com/freelawproject/eyecite) | `legal-nlp-citations` | `BSD-2-Clause` | `5785fca` | `uv-ephemeral-sandbox` | Yes | **98.2** (`PASS`) | [Report](reports/eyecite.md) |
-| [Anthropic Knowledge Work Legal Plugin](https://github.com/anthropics/knowledge-work-plugins) | `agent-skills-playbooks` | `Apache-2.0` | `7c79abd` | `static-ephemeral-sandbox` | Yes | **97.2** (`PASS`) | [Report](reports/claude-legal-plugin.md) |
-| [Redlines (Legal Inline Diff Library)](https://github.com/houfu/redlines) | `docx-redlining` | `MIT` | `e3b8e01` | `uv-ephemeral-sandbox` | Yes | **97.2** (`PASS`) | [Report](reports/redlines.md) |
-| [CourtListener + eCFR MCP Server (Vaquill-AI)](https://github.com/Vaquill-AI/courtlistener-mcp) | `mcp-servers` | `MIT` | `9078d09` | `uv-ephemeral-sandbox` | Yes | **96.2** (`PASS`) | [Report](reports/courtlistener-mcp.md) |
-| [Legal MCP Server (agentic-ops/legal-mcp)](https://github.com/agentic-ops/legal-mcp) | `mcp-servers` | `AGPL-3.0` | `e726301` | `uv-ephemeral-sandbox` | No | **19.5** (`FAIL`) | [Report](reports/legal-mcp.md) |
+| [Adeu (DOCX Virtual DOM & Redlining MCP)](https://github.com/dealfluence/adeu) | `docx-redlining` | `MIT` | `7446d28` | `host-venv (not isolated)` | 5/5 | `PASS` | [Report](reports/adeu.md) |
+| [CourtListener + eCFR MCP Server (Vaquill-AI)](https://github.com/Vaquill-AI/courtlistener-mcp) | `mcp-servers` | `MIT` | `9078d09` | `host-venv (not isolated)` | 4/4 | `PASS` | [Report](reports/courtlistener-mcp.md) |
+| [Eyecite (Free Law Project Citation Parser)](https://github.com/freelawproject/eyecite) | `legal-nlp-citations` | `BSD-2-Clause` | `5785fca` | `host-venv (not isolated)` | 4/4 | `PASS` | [Report](reports/eyecite.md) |
+| [Redlines (Legal Inline Diff Library)](https://github.com/houfu/redlines) | `docx-redlining` | `MIT` | `e3b8e01` | `host-venv (not isolated)` | 4/4 | `PASS` | [Report](reports/redlines.md) |
+| [Legal MCP Server (agentic-ops/legal-mcp)](https://github.com/agentic-ops/legal-mcp) | `mcp-servers` | `AGPL-3.0` | `e726301` | `host-venv (not isolated)` | 0/4 | `FAIL` | [Report](reports/legal-mcp.md) |
+| [Anthropic Knowledge Work Legal Plugin](https://github.com/anthropics/knowledge-work-plugins) | `agent-skills-playbooks` | `Apache-2.0` | `7c79abd` | `static-read-only (no install, no execution)` | 4/4 | `STATIC` | [Report](reports/claude-legal-plugin.md) |
 
 ---
 
 ## 4-Stage Assessment Pipeline
 
-1. **Provision & Cold Start (20%):** Clones repository HEAD in a clean sandbox (`docker-isolated` when Docker daemon is active, otherwise `uv-ephemeral-sandbox`), builds dependencies, and times startup.
-2. **Surface & Protocol Discovery (15%):** Introspects CLI entrypoints, Python modules, plugin manifests, or executes a live JSON-RPC 2.0 `stdio` MCP handshake (`initialize` -> `tools/list` -> `resources/list` -> `prompts/list`).
-3. **Synthetic Legal Fixture Probes (40%):** Executes deterministic assertions against [`assessor/fixtures/`](../assessor/fixtures/) (`saas_msa_v1_clean.docx`, `saas_msa_v2_counterparty.docx`, `sample_brief_citations.txt`, `playbook_rules.json`) including OOXML `w:ins`/`w:del` XML integrity verification.
-4. **Confidentiality & Attorney Ergonomics (15% + 10%):** Verifies air-gapped offline execution (`HTTP_PROXY`/`HTTPS_PROXY` blackholed, API keys cleared, or `--network none` in Docker) plus license clarity and auditability.
+1. **Provision & Cold Start (20%):** Clones repository HEAD, builds dependencies in a throwaway host virtualenv, and times startup. Failure to install or start scores 0.
+2. **Surface Discovery (15%, where measured):** Runs a live JSON-RPC 2.0 `stdio` MCP handshake (`initialize` -> `tools/list` -> `resources/list` -> `prompts/list`) or a CLI smoke test.
+3. **Synthetic Fixture Checks (40%):** A handful of deterministic assertions against [`assessor/fixtures/`](../assessor/fixtures/), such as OOXML `w:ins`/`w:del` integrity or citation extraction on a short brief. Results are reported as assertions passed out of total; with so few assertions a numeric score is not meaningful.
+4. **Not scored:** Confidentiality, attorney ergonomics, and real-world accuracy are not measured. Dimensions a probe does not measure show `not measured` and are excluded from the score. Skill packs get a static structure check only (`STATIC`, no score).
 
 ## Re-Running Assessments Locally
 

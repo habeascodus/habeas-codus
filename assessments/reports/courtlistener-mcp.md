@@ -5,9 +5,10 @@
 * **License:** `MIT`
 * **Assessed At (UTC):** `2026-12-02T05:04:58Z`
 * **Target Commit SHA:** `9078d090ebc16b9bbd15e8034327b9adad6c5223`
-* **Execution Sandbox:** `uv-ephemeral-sandbox`
-* **Overall Capability Score:** **96.2 / 100** (`PASS`)
-* **Offline / Air-Gapped Execution Verified:** `YES`
+* **Execution Sandbox:** `host-venv (not isolated)`
+* **Result:** `PASS` · assertions passed: **4/4** · smoke-test score: 100.0/100
+* **Scoring note:** only measured dimensions count; unmeasured ones are shown as `not measured`. This is a smoke test on a few synthetic fixtures, not an accuracy benchmark.
+* **Ran Without Network Access (best effort, proxy-blocked):** `YES`
 * **Cold Start / Probe Duration:** `1.63s` / `3.25s`
 
 ---
@@ -18,9 +19,9 @@
 | :--- | :---: | :---: |
 | Reproducibility & Cold Start | 20% | 100.0 |
 | Interface & Protocol Surface | 15% | 100.0 |
-| Functional Capability & Accuracy | 40% | 100.0 |
-| Confidentiality & Offline Posture | 15% | 85.0 |
-| Attorney Ergonomics & Provenance | 10% | 85.0 |
+| Functional Checks (fraction of assertions passed) | 40% | 100.0 |
+| Confidentiality & Offline Posture | 15% | not measured |
+| Attorney Ergonomics & Provenance | 10% | not measured |
 
 ## Key Empirical Findings
 

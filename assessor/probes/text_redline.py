@@ -113,11 +113,10 @@ def run_probe(manifest: TargetManifest, env: ProvisionedEnv, fixtures_dir: Path)
     passed_count = sum(1 for a in assertions if a.passed)
     functional_score = round((passed_count / len(assertions)) * 100.0, 1)
     scores = DimensionScores(
-        reproducibility=100.0,
+        reproducibility=100.0,  # measured: installed and ran
         interface_surface=95.0 if cli_ok else 80.0,
         functional_accuracy=functional_score,
-        confidentiality_posture=100.0,
-        attorney_ergonomics=80.0,  # Markdown/HTML only (not native OOXML .docx Track Changes)
+        # confidentiality and ergonomics are not measured by this probe
     )
     findings.append(
         f"Provisioned `redlines` offline in {env.cold_start_seconds}s at commit `{env.commit_sha[:10]}`."

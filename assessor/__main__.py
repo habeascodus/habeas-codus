@@ -1,4 +1,4 @@
-"""CLI entrypoint for the habeas-codus Artex-inspired capability assessor."""
+"""CLI entrypoint for the habeas-codus smoke-test assessor."""
 
 from __future__ import annotations
 
@@ -72,9 +72,22 @@ def assess_one(manifest: TargetManifest, keep_work: bool = False) -> CapabilityR
     result_path.write_text(json.dumps(report.to_dict(), indent=2) + "\n", encoding="utf-8")
     print(
         f"[assessor] Completed {manifest.slug}: status={report.status} "
-        f"score={report.overall_score}/100 -> {result_path.relative_to(ROOT)}"
+        f"score={fmt_score(report.overall_score)} -> {result_path.relative_to(ROOT)}"
     )
     return report
+
+
+def fmt_score(value: Any) -> str:
+    return "n/a" if value is None else f"{value}/100"
+
+
+def fmt_dim(value: Any) -> str:
+    return "not measured" if value is None else str(value)
+
+
+def passed_summary(data: dict[str, Any]) -> str:
+    a = data.get("assertions", [])
+    return f"{sum(1 for x in a if x['passed'])}/{len(a)}"
 
 
 def render_report_md(data: dict[str, Any]) -> str:
@@ -88,8 +101,9 @@ def render_report_md(data: dict[str, Any]) -> str:
         f"* **Assessed At (UTC):** `{data['assessed_at_utc']}`",
         f"* **Target Commit SHA:** `{data['commit_sha']}`",
         f"* **Execution Sandbox:** `{data['execution_mode']}`",
-        f"* **Overall Capability Score:** **{data['overall_score']} / 100** (`{data['status']}`)",
-        f"* **Offline / Air-Gapped Execution Verified:** `{'YES' if data['offline_verified'] else 'NO'}`",
+        f"* **Result:** `{data['status']}` · assertions passed: **{passed_summary(data)}** · smoke-test score: {fmt_score(data['overall_score'])}",
+        "* **Scoring note:** only measured dimensions count; unmeasured ones are shown as `not measured`. This is a smoke test on a few synthetic fixtures, not an accuracy benchmark.",
+        f"* **Ran Without Network Access (best effort, proxy-blocked):** `{'YES' if data['offline_verified'] else 'NO / NOT TESTED'}`",
         f"* **Cold Start / Probe Duration:** `{data['cold_start_seconds']}s` / `{data['probe_duration_seconds']}s`",
         "",
         "---",
@@ -98,11 +112,11 @@ def render_report_md(data: dict[str, Any]) -> str:
         "",
         "| Dimension | Weight | Score |",
         "| :--- | :---: | :---: |",
-        f"| Reproducibility & Cold Start | 20% | {scores['reproducibility']} |",
-        f"| Interface & Protocol Surface | 15% | {scores['interface_surface']} |",
-        f"| Functional Capability & Accuracy | 40% | {scores['functional_accuracy']} |",
-        f"| Confidentiality & Offline Posture | 15% | {scores['confidentiality_posture']} |",
-        f"| Attorney Ergonomics & Provenance | 10% | {scores['attorney_ergonomics']} |",
+        f"| Reproducibility & Cold Start | 20% | {fmt_dim(scores['reproducibility'])} |",
+        f"| Interface & Protocol Surface | 15% | {fmt_dim(scores['interface_surface'])} |",
+        f"| Functional Checks (fraction of assertions passed) | 40% | {fmt_dim(scores['functional_accuracy'])} |",
+        f"| Confidentiality & Offline Posture | 15% | {fmt_dim(scores['confidentiality_posture'])} |",
+        f"| Attorney Ergonomics & Provenance | 10% | {fmt_dim(scores['attorney_ergonomics'])} |",
         "",
         "## Key Empirical Findings",
         "",
@@ -145,21 +159,23 @@ def render_index() -> None:
     lines = [
         "# Legal AI Capability Assessments (`assessor/`)",
         "",
-        "Inspired by autonomous red-team harnesses like **ARTEX**—which provision software in isolated environments and chain probes to map capabilities—the `habeas-codus` capability assessor provisions open-source legal AI projects in clean sandboxes and tests **functional legal capability, MCP protocol conformance, offline confidentiality posture, and attorney ergonomics** against deterministic synthetic fixtures (rather than searching for security exploits).",
+        "The assessor installs open-source legal AI projects in a throwaway virtualenv and runs small deterministic checks against synthetic fixtures. It is a **smoke test**: it shows whether a project installs, starts, and handles a few known inputs. It does **not** measure accuracy on real matters, and it is **not** a security sandbox (see the warning below).",
+        "",
+        "> [!WARNING]",
+        "> Targets are cloned at HEAD and pip-installed on your machine, so their code runs with your user privileges. Run the assessor inside a disposable VM or container. Network blocking is best-effort proxy blackholing, so a pass means the probe did not need the network, not that the target is air-gapped.",
         "",
         "---",
         "",
         "## Live Assessment Matrix",
         "",
-        "| Target | Category | License | Commit | Mode | Offline? | Score | Dossier |",
+        "| Target | Category | License | Commit | Mode | Checks Passed | Result | Dossier |",
         "| :--- | :--- | :--- | :---: | :--- | :---: | :---: | :--- |",
     ]
-    for d in sorted(rows, key=lambda x: x["overall_score"], reverse=True):
+    for d in sorted(rows, key=lambda x: (x["overall_score"] is None, -(x["overall_score"] or 0))):
         short_sha = d["commit_sha"][:7]
-        off = "Yes" if d["offline_verified"] else "No"
         lines.append(
             f"| [{d['name']}]({d['repo_url']}) | `{d['category']}` | `{d['license']}` | "
-            f"`{short_sha}` | `{d['execution_mode']}` | {off} | **{d['overall_score']}** (`{d['status']}`) | "
+            f"`{short_sha}` | `{d['execution_mode']}` | {passed_summary(d)} | `{d['status']}` | "
             f"[Report](reports/{d['slug']}.md) |"
         )
 
@@ -170,10 +186,10 @@ def render_index() -> None:
             "",
             "## 4-Stage Assessment Pipeline",
             "",
-            "1. **Provision & Cold Start (20%):** Clones repository HEAD in a clean sandbox (`docker-isolated` when Docker daemon is active, otherwise `uv-ephemeral-sandbox`), builds dependencies, and times startup.",
-            "2. **Surface & Protocol Discovery (15%):** Introspects CLI entrypoints, Python modules, plugin manifests, or executes a live JSON-RPC 2.0 `stdio` MCP handshake (`initialize` -> `tools/list` -> `resources/list` -> `prompts/list`).",
-            "3. **Synthetic Legal Fixture Probes (40%):** Executes deterministic assertions against [`assessor/fixtures/`](../assessor/fixtures/) (`saas_msa_v1_clean.docx`, `saas_msa_v2_counterparty.docx`, `sample_brief_citations.txt`, `playbook_rules.json`) including OOXML `w:ins`/`w:del` XML integrity verification.",
-            "4. **Confidentiality & Attorney Ergonomics (15% + 10%):** Verifies air-gapped offline execution (`HTTP_PROXY`/`HTTPS_PROXY` blackholed, API keys cleared, or `--network none` in Docker) plus license clarity and auditability.",
+            "1. **Provision & Cold Start (20%):** Clones repository HEAD, builds dependencies in a throwaway host virtualenv, and times startup. Failure to install or start scores 0.",
+            "2. **Surface Discovery (15%, where measured):** Runs a live JSON-RPC 2.0 `stdio` MCP handshake (`initialize` -> `tools/list` -> `resources/list` -> `prompts/list`) or a CLI smoke test.",
+            "3. **Synthetic Fixture Checks (40%):** A handful of deterministic assertions against [`assessor/fixtures/`](../assessor/fixtures/), such as OOXML `w:ins`/`w:del` integrity or citation extraction on a short brief. Results are reported as assertions passed out of total; with so few assertions a numeric score is not meaningful.",
+            "4. **Not scored:** Confidentiality, attorney ergonomics, and real-world accuracy are not measured. Dimensions a probe does not measure show `not measured` and are excluded from the score. Skill packs get a static structure check only (`STATIC`, no score).",
             "",
             "## Re-Running Assessments Locally",
             "",

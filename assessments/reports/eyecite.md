@@ -5,9 +5,10 @@
 * **License:** `BSD-2-Clause`
 * **Assessed At (UTC):** `2026-12-02T04:59:46Z`
 * **Target Commit SHA:** `5785fca804c29f521514c658d4f7295c24fd31ba`
-* **Execution Sandbox:** `uv-ephemeral-sandbox`
-* **Overall Capability Score:** **98.2 / 100** (`PASS`)
-* **Offline / Air-Gapped Execution Verified:** `YES`
+* **Execution Sandbox:** `host-venv (not isolated)`
+* **Result:** `PASS` · assertions passed: **4/4** · smoke-test score: 100.0/100
+* **Scoring note:** only measured dimensions count; unmeasured ones are shown as `not measured`. This is a smoke test on a few synthetic fixtures, not an accuracy benchmark.
+* **Ran Without Network Access (best effort, proxy-blocked):** `YES`
 * **Cold Start / Probe Duration:** `2.75s` / `0.95s`
 
 ---
@@ -17,14 +18,14 @@
 | Dimension | Weight | Score |
 | :--- | :---: | :---: |
 | Reproducibility & Cold Start | 20% | 100.0 |
-| Interface & Protocol Surface | 15% | 95.0 |
-| Functional Capability & Accuracy | 40% | 100.0 |
-| Confidentiality & Offline Posture | 15% | 100.0 |
-| Attorney Ergonomics & Provenance | 10% | 90.0 |
+| Interface & Protocol Surface | 15% | not measured |
+| Functional Checks (fraction of assertions passed) | 40% | 100.0 |
+| Confidentiality & Offline Posture | 15% | not measured |
+| Attorney Ergonomics & Provenance | 10% | not measured |
 
 ## Key Empirical Findings
 
-* Provisioned `eyecite` offline in 2.75s at commit `5785fca804`.
+* Provisioned `eyecite` in 2.75s at commit `5785fca804`.
 * Extracted 9 total citations with 100% recall on U.S. Reports, federal statutes/CFR, and antecedent resolution for `Id.` and `supra`.
 
 ## Probe Assertions

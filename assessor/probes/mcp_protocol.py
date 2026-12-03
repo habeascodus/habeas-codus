@@ -161,11 +161,9 @@ def run_probe(manifest: TargetManifest, env: ProvisionedEnv, fixtures_dir: Path)
             )
         )
         scores = DimensionScores(
-            reproducibility=35.0,
+            reproducibility=0.0,  # failed to start
             interface_surface=0.0,
             functional_accuracy=0.0,
-            confidentiality_posture=50.0,
-            attorney_ergonomics=50.0,
         )
         findings.append(
             f"Cloned at commit `{env.commit_sha[:10]}` in {env.cold_start_seconds}s, "
@@ -237,8 +235,7 @@ def run_probe(manifest: TargetManifest, env: ProvisionedEnv, fixtures_dir: Path)
         reproducibility=repro_score,
         interface_surface=100.0 if len(tools) >= 5 else 75.0,
         functional_accuracy=functional_score,
-        confidentiality_posture=95.0 if manifest.offline_expected and offline_behavior_ok else 85.0,
-        attorney_ergonomics=85.0,
+        # confidentiality and ergonomics are not measured by this probe
     )
     findings.append(
         f"Provisioned `{manifest.slug}` in {env.cold_start_seconds}s at commit `{env.commit_sha[:10]}`."
