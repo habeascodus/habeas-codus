@@ -8,3 +8,9 @@ __pycache__/
 dist/
 build/
 .pytest_cache/
+
+# Credentials and local config
+.env
+.env.*
+*.key
+*.pem
