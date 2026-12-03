@@ -2,7 +2,7 @@
 
 Resources found in follow-up sweeps that are not in the other catalog files.
 
-> Verified 2026-12-01 via the GitHub API (stars, license, last push, archived flag); only non-archived resources with activity in the past 12 months are listed unless noted. Summaries are descriptive, not endorsements. Check each license and test the tool yourself before relying on it for client work.
+> GitHub repositories were verified 2026-12-01 for stars, license, last push, and archived status. Listed repositories are non-archived and had activity in the past 12 months unless noted. Check each license and test the tool yourself before relying on it for client work.
 
 ## MCP Servers (additional)
 
@@ -127,6 +127,13 @@ Resources found in follow-up sweeps that are not in the other catalog files.
 | [`SenatoDellaRepubblica/AkomaNtosoBulkData`](https://github.com/SenatoDellaRepubblica/AkomaNtosoBulkData) | `CC-BY-4.0` | 42 | 2026-12-02 | Bulk legislative documents of the Italian Senate published in Akoma Ntoso XML. |
 | [`laws-africa/cobalt`](https://github.com/laws-africa/cobalt) | `Non-standard / unverified` | 29 | 2026-06-18 | Lightweight Python library for working with Akoma Ntoso documents. |
 | [`laws-africa/bluebell`](https://github.com/laws-africa/bluebell) | `GPL-3.0` | 23 | 2026-12-01 | Generic parser for Akoma Ntoso 3 documents. |
+
+## Professional Guidance on Legal AI
+
+| Resource | Issued or revised | What It Covers |
+| :--- | :---: | :--- |
+| [ABA Formal Opinion 512 (court-hosted PDF)](https://www.armfor.uscourts.gov/newcaaf/ConfHandout/2026ConfHandout/WMBrowningBresciaMaterialsPacket7a.pdf#page=2) | 2024-07-29 | ABA Model Rules guidance on competence, confidentiality, supervision, verification of AI output, and fees. |
+| [State Bar of California Practical Guidance (PDF)](https://www.calbar.ca.gov/sites/default/files/portals/0/documents/ethics/Generative-AI-Practical-Guidance.pdf) | 2026-05-14 | Revised guidance on generative and agentic AI in California legal practice, including matter access, attorney review, and external actions. |
 
 ## Other
 

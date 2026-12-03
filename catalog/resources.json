@@ -460,7 +460,18 @@
       "name": "CourtListener REST API v4",
       "url": "https://wiki.free.law/c/courtlistener/help/api",
       "homepage": "https://free.law/",
-      "kind": "api"
+      "docs_url": "https://wiki.free.law/c/courtlistener/help/api/rest/v4/rest-api-v47",
+      "kind": "api",
+      "access": "Account token via the Token authorization scheme. Rate limits apply."
+    },
+    {
+      "name": "CourtListener case-law bulk data",
+      "url": "https://wiki.free.law/c/courtlistener/help/api/bulk-data/bulk-legal-data",
+      "bulk_download_url": "https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/list.html?prefix=bulk-data/",
+      "kind": "dataset",
+      "access": "Public CSV snapshots refreshed quarterly.",
+      "license": "No known copyright restrictions per Free Law Project.",
+      "summary": "Opinion text, case metadata, and links between citing opinions for local indexing."
     },
     {
       "name": "eCFR Versioner API",
@@ -473,9 +484,74 @@
       "kind": "api"
     },
     {
+      "name": "GovInfo U.S. Courts Opinions (USCOURTS)",
+      "url": "https://www.govinfo.gov/app/collection/uscourts",
+      "coverage_url": "https://www.govinfo.gov/help/uscourts",
+      "terms_url": "https://www.govinfo.gov/about/policies",
+      "kind": "dataset",
+      "access": "Public PDF downloads.",
+      "summary": "Official opinions from selected federal appellate, district, bankruptcy, and other national courts, generally from 2004 onward. Coverage varies by court."
+    },
+    {
       "name": "SEC EDGAR Developer APIs",
       "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
       "kind": "api"
+    },
+    {
+      "name": "U.S. Code bulk downloads (OLRC)",
+      "url": "https://uscode.house.gov/download.html",
+      "archive_url": "https://uscode.house.gov/priorreleasepoints.html",
+      "kind": "dataset",
+      "access": "Public bulk downloads in USLM XML, XHTML, and PDF.",
+      "summary": "U.S. House Office of the Law Revision Counsel release snapshots for reproducible U.S. Code section retrieval and citation tests."
+    },
+    {
+      "name": "U.S. Reports (Supreme Court of the United States)",
+      "url": "https://www.supremecourt.gov/opinions/USReports.aspx",
+      "kind": "dataset",
+      "access": "Public PDF downloads.",
+      "summary": "Official bound volumes and preliminary prints for checking quotations and pin cites against Supreme Court reporter pagination. The Court issues slip opinions before publication in the U.S. Reports."
+    },
+    {
+      "name": "U.S. Supreme Court slip opinions",
+      "url": "https://www.supremecourt.gov/opinions/slipopinion",
+      "docs_url": "https://www.supremecourt.gov/opinions/opinions.aspx",
+      "kind": "dataset",
+      "access": "Public PDF downloads.",
+      "summary": "Opinions posted by the Court at release and revised as they proceed toward publication in the U.S. Reports."
+    },
+    {
+      "name": "California Legislative Information bulk data",
+      "url": "https://downloads.leginfo.legislature.ca.gov/",
+      "docs_url": "https://downloads.leginfo.legislature.ca.gov/pubinfo_Readme.pdf",
+      "kind": "dataset",
+      "access": "Public ZIP archives with tab-delimited files and a SQL schema.",
+      "summary": "Bulk California code sections, bill versions, votes, and bill histories for local indexing."
+    },
+    {
+      "name": "New York State Senate Open Legislation API",
+      "url": "https://legislation.nysenate.gov/static/docs/html/index.html",
+      "terms_url": "https://legislation.nysenate.gov/",
+      "kind": "api",
+      "access": "Free API key required.",
+      "summary": "New York bills, votes, and law sections, including historical law lookup by published date."
+    },
+    {
+      "name": "EU Publications Office Cellar",
+      "url": "https://op.europa.eu/en/web/cellar/cellar-data",
+      "terms_url": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en",
+      "kind": "api",
+      "access": "Public REST downloads and SPARQL metadata queries.",
+      "summary": "Multilingual EU legal acts, Official Journal issues, and case law with linked metadata."
+    },
+    {
+      "name": "Japan e-Gov Law API v2",
+      "url": "https://laws.e-gov.go.jp/api/2/swagger-ui/index.html",
+      "bulk_download_url": "https://laws.e-gov.go.jp/bulkdownload",
+      "terms_url": "https://laws.e-gov.go.jp/terms",
+      "kind": "api",
+      "access": "Public API and XML downloads. The full-text JSON format is experimental.",
+      "summary": "Japanese laws and regulations with point-in-time retrieval from April 2017."
     },
     {
       "name": "LegalBench",
@@ -503,6 +579,30 @@
       "stars": 151
     },
     {
+      "name": "LegalBench-RAG",
+      "url": "https://github.com/zeroentropy-ai/legalbenchrag",
+      "paper_url": "https://arxiv.org/abs/2408.10343",
+      "kind": "benchmark",
+      "license": "MIT for code. Corpus terms vary by source dataset.",
+      "summary": "Evaluates retrieval precision and recall on 6,858 queries with character-level reference spans in a downloadable corpus."
+    },
+    {
+      "name": "ACORD (Atticus Clause Retrieval Dataset)",
+      "url": "https://www.atticusprojectai.org/acord/",
+      "dataset_url": "https://huggingface.co/datasets/theatticusproject/acord",
+      "kind": "benchmark",
+      "license": "CC-BY-4.0",
+      "summary": "Downloadable legal clause ranking benchmark with 114 drafting queries and over 126,000 attorney-rated query–clause pairs."
+    },
+    {
+      "name": "LePhantomCite",
+      "url": "https://princeton-polaris-lab.github.io/legal-hallucination-webpage/",
+      "dataset_url": "https://huggingface.co/datasets/ai-law-society-lab/Legal_Phantom_Citation",
+      "kind": "benchmark",
+      "license": "CC-BY-4.0",
+      "summary": "Downloadable benchmark with 1,300 examples for checking legal citation errors, including invented citations, incorrect pin cites, and misquotes."
+    },
+    {
       "name": "Vals Legal AI Report (VLAIR)",
       "url": "https://www.vals.ai/industry-reports/vlair-2-27-25",
       "kind": "benchmark-report"
@@ -511,6 +611,13 @@
       "name": "Vals AI LegalBench Leaderboard",
       "url": "https://www.vals.ai/benchmarks/legal_bench",
       "kind": "benchmark-leaderboard"
+    },
+    {
+      "name": "Common Paper Standard Contracts",
+      "url": "https://commonpaper.com/standards",
+      "kind": "template-library",
+      "license": "CC-BY-4.0",
+      "summary": "Downloadable, versioned contract templates including cloud service agreements, mutual NDAs, and data processing agreements for creating attributed local test fixtures."
     }
   ],
   "agent_skills": [
@@ -2144,6 +2251,24 @@
       "stars": null,
       "last_activity": "2026-07-09",
       "summary": "British and Irish Legal Information Institute offering free access to UK/Irish case law, legislation and EU case law; most recent dated item on homepage is 2026-07-09 (no site-wide update date)."
+    },
+    {
+      "name": "ABA Formal Opinion 512",
+      "url": "https://www.armfor.uscourts.gov/newcaaf/ConfHandout/2026ConfHandout/WMBrowningBresciaMaterialsPacket7a.pdf#page=2",
+      "category": "professional-guidance",
+      "license": "Publisher terms apply",
+      "stars": null,
+      "last_activity": "2024-07-29",
+      "summary": "Court-hosted copy of the ABA Model Rules guidance on generative AI use, including competence, confidentiality, supervision, output verification, and fees."
+    },
+    {
+      "name": "State Bar of California Practical Guidance on Generative AI",
+      "url": "https://www.calbar.ca.gov/sites/default/files/portals/0/documents/ethics/Generative-AI-Practical-Guidance.pdf",
+      "category": "professional-guidance",
+      "license": "Publisher terms apply",
+      "stars": null,
+      "last_activity": "2026-05-14",
+      "summary": "Revised California guidance on generative and agentic AI in legal practice, including matter access, attorney review, and external actions."
     }
   ],
   "casebooks_and_case_law": {
@@ -2421,11 +2546,14 @@
       {
         "name": "CourtListener site and bulk data",
         "url": "https://www.courtlistener.com/",
+        "coverage_url": "https://wiki.free.law/c/courtlistener/help/data-coverage/case-law",
+        "coverage_gaps_url": "https://wiki.free.law/c/courtlistener/help/search/i-cant-find-something-when-i-search-courtlistener-help",
+        "court_directory_url": "https://www.courtlistener.com/help/api/jurisdictions/",
         "category": "Case-law database (service)",
         "license": "Public-domain data; see site terms",
         "stars": null,
         "last_activity": "2026-12-01",
-        "summary": "Live Free Law Project service with opinions, dockets and judges; REST API answers (auth required) and bulk-data docs are on wiki.free.law."
+        "summary": "Free search for U.S. federal and state opinions, with dockets and judge records. Free Law Project reports more than 99.9% coverage of published U.S. precedential case law. Coverage varies for unpublished decisions, trial-court orders, and docket filings."
       },
       {
         "name": "legislation.gov.uk developer docs",

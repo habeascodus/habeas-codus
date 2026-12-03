@@ -18,7 +18,7 @@ No. [`google/opencasebook`](https://github.com/google/opencasebook) is archived;
 
 | Resource | License | Stars | Last Activity | What It Does |
 | :--- | :--- | :---: | :---: | :--- |
-| [`CourtListener site and bulk data`](https://www.courtlistener.com/) | `Public-domain data; see site terms` | — | 2026-12-01 | Live Free Law Project service with opinions, dockets and judges; REST API answers (auth required) and bulk-data docs are on wiki.free.law. |
+| [`CourtListener site and bulk data`](https://www.courtlistener.com/) | `Public-domain data; see site terms` | — | 2026-12-01 | Free search for U.S. federal and state opinions, with dockets and judge records. [Coverage, API, and bulk data](legal-data-and-benchmarks.md#1-public-legal-data-apis--downloads) |
 | [`UK Find Case Law service`](https://caselaw.nationalarchives.gov.uk/) | `Open Justice Licence (per site)` | — | 2026-12-01 | Live UK National Archives portal for court and tribunal judgments. |
 
 ### Case-law database/platform
